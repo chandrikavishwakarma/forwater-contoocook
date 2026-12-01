@@ -61,9 +61,9 @@ export default function Home() {
 
       <ServiceGallery />
 
-      <ProudMembers />
 
       <TestimonialsSection />
+      <ProudMembers />
 
     </>
   );
