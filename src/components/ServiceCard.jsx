@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Droplets } from 'lucide-react';
 
-export default function ServiceCard({ service, variant = 'row' }) {
+export default function ServiceCard({ service, variant = 'row', style }) {
   if (variant === 'detail') {
     return (
-      <article className="service-detail" id={service.slug}>
+      <article className="service-detail" id={service.slug} style={style}>
         <span className="service-no">{service.n} / SERVICE</span>
         <div>
           <h2>{service.title}</h2>
@@ -17,7 +17,7 @@ export default function ServiceCard({ service, variant = 'row' }) {
   }
 
   return (
-    <Link className="service-row" to="/services">
+    <Link className="service-row" to="/services" style={style}>
       <span className="service-no">{service.n}</span>
       <span className="service-name">{service.title}</span>
       <span className="service-tag">{service.tag}</span>

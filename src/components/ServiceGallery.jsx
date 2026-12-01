@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { serviceGallery } from '../data/site';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const categories = [
   'All Services',
@@ -13,6 +14,7 @@ const categories = [
 
 export default function ServiceGallery() {
   const [activeCategory, setActiveCategory] = useState('All Services');
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.1 });
 
   const visibleServices =
     activeCategory === 'All Services'
@@ -20,7 +22,11 @@ export default function ServiceGallery() {
       : serviceGallery.filter((item) => item.category === activeCategory);
 
   return (
-    <section className="service-gallery section-pad" aria-labelledby="service-gallery-heading">
+    <section
+      ref={ref}
+      className={['service-gallery', 'section-pad', revealClass].filter(Boolean).join(' ')}
+      aria-labelledby="service-gallery-heading"
+    >
       <div className="gallery-header">
         <div>
           <span className="eyebrow">OUR SERVICES</span>
@@ -55,11 +61,12 @@ export default function ServiceGallery() {
       </div>
 
       <div className={visibleServices.length === 1 ? 'gallery-grid single' : 'gallery-grid'}>
-        {visibleServices.map((item) => (
+        {visibleServices.map((item, idx) => (
           <Link
             key={item.slug}
             to={`/services#${item.slug}`}
             className="gallery-card"
+            style={{ '--stagger': idx }}
           >
             <div className="gallery-card-media">
               <img src={item.image} alt={item.alt} loading="lazy" />

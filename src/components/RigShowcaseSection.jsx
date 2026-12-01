@@ -10,6 +10,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const RigViewer3D = lazy(() => import('./RigViewer3D'));
 
@@ -81,6 +82,7 @@ export default function RigShowcaseSection() {
   const [isClient, setIsClient] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
   const [viewerError, setViewerError] = useState(false);
+  const { ref: sectionRef, revealClass } = useRevealOnScroll({ threshold: 0.12 });
 
   useEffect(() => {
     setIsClient(true);
@@ -143,7 +145,7 @@ export default function RigShowcaseSection() {
   };
 
   return (
-    <section className="rig-showcase section-pad" aria-labelledby="rig-showcase-heading">
+    <section ref={sectionRef} className={['rig-showcase', 'section-pad', revealClass].filter(Boolean).join(' ')} aria-labelledby="rig-showcase-heading">
       <div className="rig-showcase-grid">
         <div className="rig-showcase-copy">
           <span className="eyebrow">ENGINEERED FOR THE GROUND BENEATH US</span>

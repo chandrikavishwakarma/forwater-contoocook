@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { testimonials } from '../data/site';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.16 });
   const total = testimonials.length;
   const current = testimonials[activeIndex];
 
@@ -27,7 +29,8 @@ export default function TestimonialsSection() {
 
   return (
     <section
-      className="testimonials section-pad"
+      ref={ref}
+      className={['testimonials', 'section-pad', revealClass].filter(Boolean).join(' ')}
       aria-labelledby="testimonials-heading"
       onKeyDown={handleKeyDown}
     >

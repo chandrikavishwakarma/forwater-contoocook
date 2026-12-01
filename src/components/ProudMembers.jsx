@@ -1,3 +1,5 @@
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+
 const memberIcons = [
   {
     src: '/service-icon-well-drilling-4477a2_8dfbe63f5dff40fab7d4fafc1feb4d61.png',
@@ -18,15 +20,25 @@ const memberIcons = [
 ];
 
 export default function ProudMembers() {
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.2 });
+
   return (
-    <section className="proud-members" aria-labelledby="proud-members-heading">
+    <section
+      ref={ref}
+      className={['proud-members', revealClass].filter(Boolean).join(' ')}
+      aria-labelledby="proud-members-heading"
+    >
       <div className="proud-members-row">
         <h2 id="proud-members-heading" className="proud-members-title">
           Proud Members
         </h2>
         <div className="proud-members-grid">
-          {memberIcons.map((icon) => (
-            <div className="proud-member-item" key={icon.src}>
+          {memberIcons.map((icon, idx) => (
+            <div
+              className="proud-member-item"
+              key={icon.src}
+              style={{ '--stagger': idx }}
+            >
               <img src={icon.src} alt={icon.alt} loading="lazy" />
             </div>
           ))}

@@ -7,7 +7,7 @@ export default function Hero() {
     <section className="hero">
       <div className="hero-content">
         <span className="eyebrow light">Family-owned service · New Hampshire</span>
-        <h1 >
+        <h1>
           Water is essential.
           <br />
           <em>Trust is everything.</em>
@@ -28,11 +28,13 @@ export default function Hero() {
 
       <figure className="hero-frame">
         <HeritageBadge />
-        <img
-          className="hero-frame-img"
-          src="/Gemini_Generated_Image_nm8gh5nm8gh5nm8g.png"
-          alt="Four members of the Contoocook Artesian Well Company crew standing beside their service truck in Henniker, New Hampshire"
-        />
+        <div className="hero-frame-media">
+          <img
+            className="hero-frame-img"
+            src="/Gemini_Generated_Image_nm8gh5nm8gh5nm8g.png"
+            alt="Four members of the Contoocook Artesian Well Company crew standing beside their service truck in Henniker, New Hampshire"
+          />
+        </div>
         <figcaption className="hero-frame-caption">
           <span>OUR HENNIKER CREW</span>
           <span>

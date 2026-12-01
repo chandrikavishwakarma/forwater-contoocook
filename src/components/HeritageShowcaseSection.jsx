@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const BENEFITS = [
   {
@@ -30,58 +30,12 @@ const BENEFITS = [
 ];
 
 export default function HeritageShowcaseSection() {
-  const sectionRef = useRef(null);
-  const [revealState, setRevealState] = useState({ enabled: false, visible: true });
-
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node || typeof window === 'undefined') return undefined;
-
-    const prefersReduced =
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setRevealState({ enabled: false, visible: true });
-      return undefined;
-    }
-
-    const rect = node.getBoundingClientRect();
-    const alreadyInView = rect.top < window.innerHeight * 0.92;
-    if (alreadyInView) {
-      setRevealState({ enabled: true, visible: false });
-      const frame = requestAnimationFrame(() => {
-        setRevealState({ enabled: true, visible: true });
-      });
-      return () => cancelAnimationFrame(frame);
-    }
-
-    setRevealState({ enabled: true, visible: false });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setRevealState({ enabled: true, visible: true });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const revealClasses = [
-    'heritage-intro',
-    'section-pad',
-    revealState.enabled ? 'is-reveal-ready' : '',
-    revealState.visible ? 'is-visible' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.14 });
 
   return (
     <section
-      ref={sectionRef}
-      className={revealClasses}
+      ref={ref}
+      className={['heritage-intro', 'section-pad', revealClass].filter(Boolean).join(' ')}
       aria-labelledby="heritage-intro-heading"
     >
       <div className="heritage-intro-grid">
@@ -100,8 +54,12 @@ export default function HeritageShowcaseSection() {
           </h2>
 
           <ol className="heritage-benefits-list">
-            {BENEFITS.map((item) => (
-              <li key={item.num} className="heritage-benefit-item">
+            {BENEFITS.map((item, idx) => (
+              <li
+                key={item.num}
+                className="heritage-benefit-item"
+                style={{ '--stagger': idx }}
+              >
                 <span className="heritage-benefit-num" aria-hidden="true">
                   {item.num}
                 </span>

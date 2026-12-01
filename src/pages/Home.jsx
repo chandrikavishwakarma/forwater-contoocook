@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '../data/site';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Hero from '../components/Hero';
 import HeritageShowcaseSection from '../components/HeritageShowcaseSection';
 import StatsBand from '../components/StatsBand';
@@ -13,6 +14,10 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import CtaStrip from '../components/CtaStrip';
 
 export default function Home() {
+  const { ref: servicesRef, revealClass: servicesReveal } = useRevealOnScroll({
+    threshold: 0.12,
+  });
+
   return (
     <>
       <Hero />
@@ -23,7 +28,10 @@ export default function Home() {
 
       <RigShowcaseSection />
 
-      <section className="section-pad services-home">
+      <section
+        ref={servicesRef}
+        className={['section-pad', 'services-home', servicesReveal].filter(Boolean).join(' ')}
+      >
         <SectionHeading
           eyebrow="What we do"
           title={
@@ -40,33 +48,23 @@ export default function Home() {
           }
         />
         <div className="service-list">
-          {services.map((service) => (
-            <ServiceCard key={service.n} service={service} variant="row" />
+          {services.map((service, idx) => (
+            <ServiceCard
+              key={service.n}
+              service={service}
+              variant="row"
+              style={{ '--stagger': idx }}
+            />
           ))}
         </div>
       </section>
 
       <ServiceGallery />
 
+      <ProudMembers />
 
       <TestimonialsSection />
 
-      <ProudMembers />
-
-      {/* <CtaStrip
-        eyebrow="Need a hand?"
-        title={
-          <>
-            No water? <em>No problem.</em>
-          </>
-        }
-        href="tel:6034286060"
-        ctaContent={
-          <>
-            Call 603-428-6060 <ArrowUpRight size={16} />
-          </>
-        }
-      /> */}
     </>
   );
 }
