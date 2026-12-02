@@ -273,6 +273,7 @@ export default function RigViewer3D({
   activeModel = 'rig',
   selectedColor,
   autoRotate,
+  inView = true,
   onUserInteract,
   zoomSignal,
   resetSignal,
@@ -284,6 +285,7 @@ export default function RigViewer3D({
 
   return (
     <Canvas
+      frameloop={inView ? 'always' : 'demand'}
       shadows
       dpr={[1, 2]}
       camera={{ position: initialPreset.cameraPos, fov: 38, near: 0.1, far: 100 }}
@@ -354,6 +356,8 @@ export default function RigViewer3D({
       </ModelStage>
 
       <ContactShadows
+        key={activeModel}
+        frames={activeModel === 'water' ? Infinity : 1}
         position={[0, -0.02, 0]}
         opacity={0.28}
         scale={14}

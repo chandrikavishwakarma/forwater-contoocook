@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const memberIcons = [
@@ -6,29 +7,37 @@ const memberIcons = [
     alt: 'Well drilling industry member emblem',
     href: 'https://www.buildersclub.com/',
     label: 'Visit Builders Club website (opens in a new tab)',
+    width: 86,
+    height: 79,
   },
   {
     src: '/service-icon-water-filtration-4477a2_4dc4e117db854e538f9ca93255e226bc.png',
     alt: 'Water filtration industry member emblem',
     href: 'https://www.igshpa.okstate.edu/',
     label: 'Visit IGSHPA website (opens in a new tab)',
+    width: 84,
+    height: 84,
   },
   {
     src: '/service-icon-pump-systems-4477a2_9682bab8939643e9bc02648c02c429c9.png',
     alt: 'Pump systems industry member emblem',
     href: 'http://www.nhwaterwell.com/',
     label: 'Visit NH Water Well website (opens in a new tab)',
+    width: 102,
+    height: 89,
   },
   {
     src: '/service-icon-hydrofracturing-4477a2_0102df9ddcf34c55bccd833b66234814.png',
     alt: 'Hydrofracturing industry member emblem',
     href: 'https://www.ngwa.org/',
     label: 'Visit NGWA website (opens in a new tab)',
+    width: 118,
+    height: 54,
   },
 ];
 
-export default function ProudMembers() {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.2 });
+function ProudMembers() {
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.06 });
 
   return (
     <section
@@ -57,6 +66,8 @@ export default function ProudMembers() {
                 <img
                   src={icon.src}
                   alt={icon.alt}
+                  width={icon.width}
+                  height={icon.height}
                   loading="lazy"
                   decoding="async"
                 />
@@ -68,3 +79,5 @@ export default function ProudMembers() {
     </section>
   );
 }
+
+export default memo(ProudMembers);

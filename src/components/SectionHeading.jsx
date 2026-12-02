@@ -1,4 +1,5 @@
-export default function SectionHeading({ eyebrow, title, action }) {
+import { memo } from 'react';
+function SectionHeading({ eyebrow, title, action }) {
   return (
     <div className="section-heading">
       <div>
@@ -9,3 +10,5 @@ export default function SectionHeading({ eyebrow, title, action }) {
     </div>
   );
 }
+
+export default memo(SectionHeading);

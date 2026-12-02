@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Lightweight IntersectionObserver scroll-reveal hook.
- * Renders content visible during SSR or under prefers-reduced-motion,
- * and triggers a single GPU-friendly reveal transition once on viewport entry.
+ * Renders content visible immediately during SSR, under prefers-reduced-motion,
+ * or when already in the viewport on mount, and triggers a single reveal
+ * transition once when below-the-fold sections enter the viewport.
  */
 export function useRevealOnScroll({
-  threshold = 0.14,
-  rootMargin = '0px 0px -36px 0px',
+  threshold = 0.04,
+  rootMargin = '0px 0px 40px 0px',
 } = {}) {
   const ref = useRef(null);
   const [revealState, setRevealState] = useState({ enabled: false, visible: true });
@@ -19,18 +20,13 @@ export function useRevealOnScroll({
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setRevealState({ enabled: false, visible: true });
       return undefined;
     }
 
     const rect = node.getBoundingClientRect();
     const alreadyInView = rect.top < window.innerHeight * 0.94;
     if (alreadyInView) {
-      setRevealState({ enabled: true, visible: false });
-      const frame = window.requestAnimationFrame(() => {
-        setRevealState({ enabled: true, visible: true });
-      });
-      return () => window.cancelAnimationFrame(frame);
+      return undefined;
     }
 
     setRevealState({ enabled: true, visible: false });

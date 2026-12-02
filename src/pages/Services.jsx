@@ -5,6 +5,7 @@ import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from '../components/Button';
 import CtaStrip from '../components/CtaStrip';
 import ServiceAreaMap from '../components/ServiceAreaMap';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const SERVICE_NAV = [
   {
@@ -60,7 +61,7 @@ const WATER_PROBLEMS = [
 ];
 
 function ServiceSectionBand({ id, className = '', ariaLabelledby, children }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.12 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
   return (
     <section
       id={id}
@@ -114,9 +115,12 @@ export default function Services() {
 
         <figure className="services-hero-media">
           <div className="services-media-wrap">
-            <img
+            <ResponsiveImage
               src="/images/well-drilling-rig-site.jpg"
               alt="Contoocook Artesian Well Company fleet of service trucks outfitted with well piping in New Hampshire"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
             />
           </div>
           <figcaption className="services-media-caption">
@@ -184,10 +188,11 @@ export default function Services() {
         <div className="service-chapter-grid">
           <figure className="service-chapter-frame portrait">
             <div className="services-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/contoocook-work.jpg"
                 alt="Contoocook Artesian Well Company crew preparing black well piping on a residential property"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="services-media-caption">
@@ -276,10 +281,11 @@ export default function Services() {
 
           <figure className="service-chapter-frame landscape">
             <div className="services-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/pump-service.jpg"
                 alt="Technician servicing a submersible well pump and residential pressure tank manifold"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="services-media-caption">
@@ -299,10 +305,11 @@ export default function Services() {
         <div className="service-chapter-grid">
           <figure className="service-chapter-frame landscape dark">
             <div className="services-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/water-testing.jpg"
                 alt="Whole-house water filtration system with residential water testing equipment"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="services-media-caption">
@@ -400,10 +407,11 @@ export default function Services() {
 
           <figure className="service-chapter-frame landscape">
             <div className="services-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/hydrofracking.jpg"
                 alt="Contoocook technicians operating hydrofracking well-development gauges and equipment"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="services-media-caption">

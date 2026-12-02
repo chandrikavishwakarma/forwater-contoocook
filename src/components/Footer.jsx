@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { company } from '../data/site';
@@ -14,7 +15,9 @@ const FOOTER_LINKS = [
   { label: 'Contact', to: '/contact' },
 ];
 
-export default function Footer() {
+const CURRENT_YEAR = new Date().getFullYear();
+
+function Footer() {
   return (
     <footer className="footer">
       <div className="footer-main">
@@ -82,7 +85,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <span className="footer-bottom-copy">
-          © {new Date().getFullYear()} Contoocook Artesian Well Company
+          © {CURRENT_YEAR} Contoocook Artesian Well Company
         </span>
         <span className="footer-bottom-address">{company.address}</span>
         <a className="footer-bottom-email" href="mailto:info@forwater.com">
@@ -92,3 +95,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default memo(Footer);

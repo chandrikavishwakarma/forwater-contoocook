@@ -1,8 +1,10 @@
+import { memo } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Button from './Button';
 import HeritageBadge from './HeritageBadge';
+import ResponsiveImage from './ResponsiveImage';
 
-export default function Hero() {
+function Hero() {
   return (
     <section className="hero">
       <div className="hero-content">
@@ -29,10 +31,13 @@ export default function Hero() {
       <figure className="hero-frame">
         <HeritageBadge />
         <div className="hero-frame-media">
-          <img
+          <ResponsiveImage
             className="hero-frame-img"
             src="/Gemini_Generated_Image_nm8gh5nm8gh5nm8g.png"
             alt="Four members of the Contoocook Artesian Well Company crew standing beside their service truck in Henniker, New Hampshire"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
           />
         </div>
         <figcaption className="hero-frame-caption">
@@ -49,3 +54,5 @@ export default function Hero() {
     </section>
   );
 }
+
+export default memo(Hero);

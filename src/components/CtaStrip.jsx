@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from './Button';
 
-export default function CtaStrip({ eyebrow, title, href, to, ctaContent }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.2 });
+function CtaStrip({ eyebrow, title, href, to, ctaContent }) {
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.05 });
 
   return (
     <section
@@ -19,3 +20,5 @@ export default function CtaStrip({ eyebrow, title, href, to, ctaContent }) {
     </section>
   );
 }
+
+export default memo(CtaStrip);

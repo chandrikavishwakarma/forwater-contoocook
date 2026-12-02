@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import QuoteSection from '../components/QuoteSection';
 import CtaStrip from '../components/CtaStrip';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const SERVICE_PILLARS = [
   {
@@ -27,7 +28,7 @@ const SERVICE_PILLARS = [
 ];
 
 function HistoryBand({ className = '', ariaLabelledby, children }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.14 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
   return (
     <section
       ref={ref}
@@ -61,9 +62,12 @@ export default function History() {
 
         <figure className="history-hero-media">
           <div className="history-archival-img-wrap">
-            <img
+            <ResponsiveImage
               src="/images/history-vintage-chevy-rig.jpg"
               alt="Early Contoocook Artesian Well Company drilling truck and crew in Hopkinton, New Hampshire"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
             />
           </div>
           <figcaption className="history-caption">
@@ -81,10 +85,11 @@ export default function History() {
         <div className="history-split">
           <figure className="history-archival-frame">
             <div className="history-archival-img-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/history-first-job.jpg"
                 alt="One of the first well drilling jobs: Contoocook Artesian Well Co., Hopkinton, New Hampshire"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="history-caption">
@@ -147,10 +152,11 @@ export default function History() {
           <div className="history-portraits">
             <figure className="history-portrait-card">
               <div className="history-portrait-img-wrap">
-                <img
+                <ResponsiveImage
                   src="/contoocook-owner.png"
                   alt="Wayne Patenaude, Owner, Contoocook Artesian Well Co."
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <figcaption className="history-caption">
@@ -161,10 +167,11 @@ export default function History() {
 
             <figure className="history-portrait-card offset">
               <div className="history-portrait-img-wrap">
-                <img
+                <ResponsiveImage
                   src="/contoocook-vice.png"
                   alt="Rick Patenaude, Vice President, and his dog Chase, Contoocook Artesian Well Co."
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <figcaption className="history-caption">
@@ -216,10 +223,11 @@ export default function History() {
 
           <figure className="history-truck-frame">
             <div className="history-archival-img-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/history-original-truck.jpg"
                 alt="One of the original well drilling trucks: Contoocook Artesian Well Co."
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="history-caption">
@@ -268,10 +276,11 @@ export default function History() {
           <aside className="history-pats-card">
             <span className="eyebrow">Sister Company · Henniker, NH</span>
             <div className="history-pats-logo-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/history-pats-peak-logo.png"
                 alt="Sister Company: Pats Peak Ski Area, Henniker, NH"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="history-pats-note">

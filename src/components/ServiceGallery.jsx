@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { serviceGallery } from '../data/site';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import ResponsiveImage from './ResponsiveImage';
 
 const categories = [
   'All Services',
@@ -12,9 +13,9 @@ const categories = [
   'Hydrofracking',
 ];
 
-export default function ServiceGallery() {
+function ServiceGallery() {
   const [activeCategory, setActiveCategory] = useState('All Services');
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.1 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
 
   const visibleServices =
     activeCategory === 'All Services'
@@ -69,7 +70,13 @@ export default function ServiceGallery() {
             style={{ '--stagger': idx }}
           >
             <div className="gallery-card-media">
-              <img src={item.image} alt={item.alt} loading="lazy" />
+              <ResponsiveImage
+                src={item.image}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 680px) 92vw, (max-width: 1100px) 46vw, 340px"
+              />
               <span className="gallery-card-no">{item.n}</span>
             </div>
             <div className="gallery-card-body">
@@ -85,3 +92,5 @@ export default function ServiceGallery() {
     </section>
   );
 }
+
+export default memo(ServiceGallery);

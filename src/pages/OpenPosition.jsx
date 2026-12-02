@@ -4,6 +4,7 @@ import { company } from '../data/site';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from '../components/Button';
 import CtaStrip from '../components/CtaStrip';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const INDEED_LISTING_URL =
   'https://www.indeed.com/job/well-driller-drillers-helper-pump-technician-d1e99afe03d51f3a';
@@ -95,7 +96,7 @@ const APPLICATION_STEPS = [
 ];
 
 function CareersBand({ id, className = '', ariaLabelledby, children }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.12 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
   return (
     <section
       id={id}
@@ -137,9 +138,12 @@ export default function OpenPosition() {
 
         <figure className="careers-hero-media">
           <div className="careers-media-wrap">
-            <img
+            <ResponsiveImage
               src="/images/resources-crew-field.jpg"
               alt="Contoocook Artesian Well Company field service team standing beside their service trucks"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
             />
           </div>
           <figcaption className="careers-media-caption">
@@ -158,10 +162,11 @@ export default function OpenPosition() {
         <div className="careers-split">
           <figure className="careers-frame portrait">
             <div className="careers-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/contoocook-work.jpg"
                 alt="Contoocook Artesian Well Company crew preparing black well piping on a residential job"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="careers-media-caption">
@@ -394,10 +399,11 @@ export default function OpenPosition() {
         <div className="careers-env-gallery">
           <figure className="careers-frame">
             <div className="careers-media-wrap landscape">
-              <img
+              <ResponsiveImage
                 src="/images/hydrofracking.jpg"
-                alt="Contoocook field truck and technicians monitoring wellhead pressure gauges"
+                alt="Contooc field truck and technicians monitoring wellhead pressure gauges"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="careers-media-caption">
@@ -408,10 +414,11 @@ export default function OpenPosition() {
 
           <figure className="careers-frame">
             <div className="careers-media-wrap landscape">
-              <img
+              <ResponsiveImage
                 src="/images/pump-service.jpg"
                 alt="Technician servicing a residential well pressure tank and submersible pump manifold"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="careers-media-caption">

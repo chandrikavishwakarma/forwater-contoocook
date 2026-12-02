@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { testimonials } from '../data/site';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
-export default function TestimonialsSection() {
+function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.16 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.05 });
   const total = testimonials.length;
   const current = testimonials[activeIndex];
 
@@ -98,3 +98,5 @@ export default function TestimonialsSection() {
     </section>
   );
 }
+
+export default memo(TestimonialsSection);

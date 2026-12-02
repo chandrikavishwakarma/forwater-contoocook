@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 const VISIBILITY_SCROLL_THRESHOLD = 360;
 
-export default function BackToTop() {
+function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -56,3 +56,5 @@ export default function BackToTop() {
     </button>
   );
 }
+
+export default memo(BackToTop);

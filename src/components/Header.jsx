@@ -1,14 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { company } from '../data/site';
 import Navbar from './Navbar';
+import ResponsiveImage from './ResponsiveImage';
 
 const SCROLL_THRESHOLD = 16;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const handleClose = useCallback(() => {
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -48,24 +53,27 @@ export default function Header() {
       </div>
 
       <header className={headerClass}>
-        <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <img
+        <Link to="/" className="brand" onClick={handleClose}>
+          <ResponsiveImage
             src="/Gemini_Generated_Image_1t2ui01t2ui01t2u.png"
             alt="Contoocook Artesian Well Company"
             className="brand-logo"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
           />
         </Link>
 
         <button
           className="menu-toggle"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((prev) => !prev)}
           aria-label="Toggle navigation"
           aria-expanded={open}
         >
           {open ? <X /> : <Menu />}
         </button>
 
-        <Navbar open={open} onClose={() => setOpen(false)} />
+        <Navbar open={open} onClose={handleClose} />
       </header>
     </>
   );

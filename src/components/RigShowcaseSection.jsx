@@ -79,14 +79,48 @@ export default function RigShowcaseSection() {
   const [autoRotate, setAutoRotate] = useState(true);
   const [zoomSignal, setZoomSignal] = useState({ delta: 0, tick: 0 });
   const [resetSignal, setResetSignal] = useState(0);
-  const [isClient, setIsClient] = useState(false);
+  const [shouldLoadViewer, setShouldLoadViewer] = useState(false);
+  const [isInView, setIsInView] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
   const [viewerError, setViewerError] = useState(false);
-  const { ref: sectionRef, revealClass } = useRevealOnScroll({ threshold: 0.12 });
+  const { ref: sectionRef, revealClass } = useRevealOnScroll({ threshold: 0.04 });
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
+    const node = sectionRef.current;
+    if (!node || typeof window === 'undefined') return undefined;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadViewer(true);
+      setIsInView(true);
+      return undefined;
+    }
+
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadViewer(true);
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px', threshold: 0 }
+    );
+
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setIsInView(visible);
+      },
+      { rootMargin: '150px 0px', threshold: 0 }
+    );
+
+    preloadObserver.observe(node);
+    activeObserver.observe(node);
+
+    return () => {
+      preloadObserver.disconnect();
+      activeObserver.disconnect();
+    };
+  }, [sectionRef]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
@@ -244,7 +278,7 @@ export default function RigShowcaseSection() {
         <div className="rig-viewer-wrap">
           <div className="rig-viewer-canvas">
             {!modelLoaded && !viewerError && <RigLoadingFallback />}
-            {isClient && (
+            {shouldLoadViewer && (
               <ViewerErrorBoundary
                 resetKey={activeModel}
                 onError={() => setViewerError(true)}
@@ -254,6 +288,7 @@ export default function RigShowcaseSection() {
                     activeModel={activeModel}
                     selectedColor={activeModel === 'rig' ? activeColorHex : null}
                     autoRotate={autoRotate}
+                    inView={isInView}
                     onUserInteract={handleUserInteract}
                     zoomSignal={zoomSignal}
                     resetSignal={resetSignal}

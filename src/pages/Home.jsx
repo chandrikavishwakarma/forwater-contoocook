@@ -15,7 +15,7 @@ import CtaStrip from '../components/CtaStrip';
 
 export default function Home() {
   const { ref: servicesRef, revealClass: servicesReveal } = useRevealOnScroll({
-    threshold: 0.12,
+    threshold: 0.04,
   });
 
   return (

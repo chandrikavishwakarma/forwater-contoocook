@@ -1,6 +1,6 @@
-import { useId } from 'react';
+import { memo, useId } from 'react';
 
-export default function HeritageBadge({ className = '' }) {
+function HeritageBadge({ className = '' }) {
   const uid = useId().replace(/:/g, '');
   const topArcId = `heritage-top-${uid}`;
   const bottomArcId = `heritage-bottom-${uid}`;
@@ -74,3 +74,5 @@ export default function HeritageBadge({ className = '' }) {
     </div>
   );
 }
+
+export default memo(HeritageBadge);

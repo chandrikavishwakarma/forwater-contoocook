@@ -1,4 +1,6 @@
+import { memo } from 'react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import ResponsiveImage from './ResponsiveImage';
 
 const BENEFITS = [
   {
@@ -29,8 +31,8 @@ const BENEFITS = [
   },
 ];
 
-export default function HeritageShowcaseSection() {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.14 });
+function HeritageShowcaseSection() {
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
 
   return (
     <section
@@ -40,10 +42,11 @@ export default function HeritageShowcaseSection() {
     >
       <div className="heritage-intro-grid">
         <div className="heritage-intro-media">
-          <img
+          <ResponsiveImage
             src="/handpump2.jpg"
             alt="Historic cast-iron hand pump mounted on a weathered timber well cover surrounded by greenery"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -75,3 +78,5 @@ export default function HeritageShowcaseSection() {
     </section>
   );
 }
+
+export default memo(HeritageShowcaseSection);

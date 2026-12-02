@@ -1,7 +1,8 @@
+import { memo } from 'react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
-export default function QuoteSection({ eyebrow, quote, author }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.2 });
+function QuoteSection({ eyebrow, quote, author }) {
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.05 });
 
   return (
     <section
@@ -14,3 +15,5 @@ export default function QuoteSection({ eyebrow, quote, author }) {
     </section>
   );
 }
+
+export default memo(QuoteSection);

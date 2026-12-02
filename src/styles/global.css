@@ -376,6 +376,7 @@ select:focus {
 .hero-frame-img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
@@ -757,12 +758,8 @@ select:focus {
 .heritage-intro.is-reveal-ready .heritage-intro-media,
 .heritage-intro.is-reveal-ready .heritage-intro-content {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.heritage-intro.is-reveal-ready .heritage-intro-content {
-  transition-delay: 0.1s;
+  transform: translateY(12px);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heritage-intro.is-reveal-ready.is-visible .heritage-intro-media,
@@ -1915,7 +1912,7 @@ select:focus {
 }
 
 .services-hero-copy .eyebrow {
-  animation: heroFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .services-hero-copy h1 {
@@ -1926,7 +1923,7 @@ select:focus {
   letter-spacing: -0.04em;
   color: var(--color-midnight-ink);
   margin: 18px 0 22px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .services-hero-copy h1 em {
@@ -1940,7 +1937,7 @@ select:focus {
   color: var(--color-midnight-ink);
   max-width: 530px;
   margin: 0 0 28px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .services-hero-actions {
@@ -1948,7 +1945,7 @@ select:focus {
   align-items: center;
   gap: 26px;
   flex-wrap: wrap;
-  animation: heroFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .services-hero-actions .text-link {
@@ -1968,7 +1965,7 @@ select:focus {
 }
 
 .services-hero-media {
-  animation: heroFrameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .services-media-wrap {
@@ -1980,6 +1977,7 @@ select:focus {
 .services-media-wrap img {
   display: block;
   width: 100%;
+  height: auto;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2496,15 +2494,15 @@ select:focus {
 .service-chapter.is-reveal-ready .service-chapter-frame,
 .service-chapter.is-reveal-ready .service-chapter-copy {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-overview.is-reveal-ready .services-area-card,
 .service-chapter.is-reveal-ready .service-chapter-copy {
-  transition-delay: 0.1s;
+  transition-delay: 0.04s;
 }
 
 .services-overview.is-reveal-ready.is-visible .services-overview-list-wrap,
@@ -2571,18 +2569,18 @@ select:focus {
   letter-spacing: -0.04em;
   color: var(--color-midnight-ink);
   margin: 18px 0 20px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .history-hero-copy .eyebrow {
-  animation: heroFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .history-hero-tagline {
   font: 400 clamp(22px, 2.2vw, 30px)/1.28 'Cormorant Garamond', serif;
   color: var(--color-midnight-ink);
   margin: 0 0 18px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .history-hero-tagline em {
@@ -2596,7 +2594,7 @@ select:focus {
   color: var(--color-midnight-ink);
   max-width: 510px;
   margin: 0;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .history-hero-media,
@@ -2612,7 +2610,7 @@ select:focus {
 }
 
 .history-hero-media {
-  animation: heroFrameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .history-archival-img-wrap,
@@ -2626,6 +2624,7 @@ select:focus {
 .history-portrait-img-wrap img {
   display: block;
   width: 100%;
+  height: auto;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2904,17 +2903,17 @@ select:focus {
 .history-ski-program.is-reveal-ready .history-program-header,
 .quote.is-reveal-ready {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .history-founded.is-reveal-ready .history-copy,
 .history-legacy.is-reveal-ready .history-portraits,
 .history-tradition.is-reveal-ready .history-truck-frame,
 .history-pats-peak.is-reveal-ready .history-pats-card {
-  transition-delay: 0.1s;
+  transition-delay: 0.04s;
 }
 
 .history-founded.is-reveal-ready.is-visible .history-archival-frame,
@@ -2934,12 +2933,12 @@ select:focus {
 .history-tradition.is-reveal-ready .history-pillar-item,
 .history-ski-program.is-reveal-ready .history-program-card {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease;
-  transition-delay: calc(0.1s + var(--stagger, 0) * 0.08s), calc(0.1s + var(--stagger, 0) * 0.08s), 0s;
+  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s;
 }
 
 .history-tradition.is-reveal-ready.is-visible .history-pillar-item,
@@ -3005,7 +3004,7 @@ select:focus {
 }
 
 .resources-hero-copy .eyebrow {
-  animation: heroFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .resources-hero-copy h1 {
@@ -3016,7 +3015,7 @@ select:focus {
   letter-spacing: -0.04em;
   color: var(--color-midnight-ink);
   margin: 18px 0 22px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .resources-hero-copy h1 em {
@@ -3030,7 +3029,7 @@ select:focus {
   color: var(--color-midnight-ink);
   max-width: 530px;
   margin: 0 0 28px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .resources-hero-links {
@@ -3038,7 +3037,7 @@ select:focus {
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  animation: heroFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .resources-phone-link {
@@ -3059,7 +3058,7 @@ select:focus {
 }
 
 .resources-hero-media {
-  animation: heroFrameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .resources-manuals-media {
@@ -3075,6 +3074,7 @@ select:focus {
 .resources-media-wrap img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   object-position: center;
@@ -3357,15 +3357,15 @@ select:focus {
 .resources-manuals.is-reveal-ready .resources-manuals-media,
 .resources-manuals.is-reveal-ready .resources-manuals-copy {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .resources-faq.is-reveal-ready .resources-faq-media,
 .resources-manuals.is-reveal-ready .resources-manuals-copy {
-  transition-delay: 0.1s;
+  transition-delay: 0.04s;
 }
 
 .resources-guides.is-reveal-ready.is-visible .resources-section-header,
@@ -3379,13 +3379,13 @@ select:focus {
 
 .resources-guides.is-reveal-ready .resources-guide-card {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     background-color 0.25s ease;
-  transition-delay: calc(0.08s + var(--stagger, 0) * 0.07s), calc(0.08s + var(--stagger, 0) * 0.07s), 0s, 0s;
+  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s, 0s;
 }
 
 .resources-guides.is-reveal-ready.is-visible .resources-guide-card:not(:hover) {
@@ -3469,7 +3469,7 @@ select:focus {
 }
 
 .contact-hero-copy .eyebrow {
-  animation: heroFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .contact-hero-copy h1 {
@@ -3480,7 +3480,7 @@ select:focus {
   letter-spacing: -0.04em;
   color: var(--color-midnight-ink);
   margin: 18px 0 22px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .contact-hero-copy h1 em {
@@ -3494,7 +3494,7 @@ select:focus {
   color: var(--color-midnight-ink);
   max-width: 520px;
   margin: 0 0 28px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .contact-hero-actions {
@@ -3502,7 +3502,7 @@ select:focus {
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  animation: heroFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .contact-email-link {
@@ -3522,7 +3522,7 @@ select:focus {
 }
 
 .contact-hero-media {
-  animation: heroFrameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .contact-media-wrap {
@@ -3534,6 +3534,7 @@ select:focus {
 .contact-media-wrap img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   object-position: center;
@@ -3884,16 +3885,16 @@ select:focus {
 .contact-location.is-reveal-ready .contact-location-card,
 .contact-location.is-reveal-ready .contact-map-frame {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-availability.is-reveal-ready .contact-hours-stack,
 .contact-form-section.is-reveal-ready .contact-form-card,
 .contact-location.is-reveal-ready .contact-map-frame {
-  transition-delay: 0.1s;
+  transition-delay: 0.04s;
 }
 
 .contact-availability.is-reveal-ready.is-visible .contact-availability-copy,
@@ -3919,7 +3920,7 @@ select:focus {
 }
 
 .careers-hero-copy .eyebrow {
-  animation: heroFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .careers-hero-copy h1 {
@@ -3930,7 +3931,7 @@ select:focus {
   letter-spacing: -0.04em;
   color: var(--color-midnight-ink);
   margin: 18px 0 22px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .careers-hero-copy h1 em {
@@ -3944,7 +3945,7 @@ select:focus {
   color: var(--color-midnight-ink);
   max-width: 520px;
   margin: 0 0 28px;
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .careers-hero-actions {
@@ -3952,7 +3953,7 @@ select:focus {
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  animation: heroFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .careers-hero-media,
@@ -3966,7 +3967,7 @@ select:focus {
 }
 
 .careers-hero-media {
-  animation: heroFrameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .careers-media-wrap {
@@ -3978,6 +3979,7 @@ select:focus {
 .careers-media-wrap img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   object-position: center;
@@ -4355,17 +4357,17 @@ select:focus {
 .careers-environment.is-reveal-ready .careers-env-header,
 .careers-environment.is-reveal-ready .careers-env-gallery {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .careers-intro.is-reveal-ready .careers-copy,
 .careers-openings.is-reveal-ready .careers-openings-panel,
 .careers-guidance.is-reveal-ready .careers-process-col,
 .careers-environment.is-reveal-ready .careers-env-gallery {
-  transition-delay: 0.1s;
+  transition-delay: 0.04s;
 }
 
 .careers-intro.is-reveal-ready.is-visible .careers-frame,
@@ -4385,13 +4387,13 @@ select:focus {
 .careers-nature.is-reveal-ready .careers-nature-card,
 .careers-areas.is-reveal-ready .careers-area-card {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     background-color 0.25s ease;
-  transition-delay: calc(0.08s + var(--stagger, 0) * 0.07s), calc(0.08s + var(--stagger, 0) * 0.07s), 0s, 0s;
+  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s, 0s;
 }
 
 .careers-nature.is-reveal-ready.is-visible .careers-nature-card:not(:hover),
@@ -5198,7 +5200,7 @@ select:focus {
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
 
   to {
@@ -5254,23 +5256,23 @@ select:focus {
 }
 
 .hero .eyebrow.light {
-  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .hero h1 {
-  animation: heroFadeUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .hero-content>p {
-  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .hero-actions {
-  animation: heroFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .hero-frame {
-  animation: heroFrameReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .hero-frame-media {
@@ -5284,7 +5286,7 @@ select:focus {
 }
 
 .heritage-badge {
-  animation: heroBadgeReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+  animation: heroBadgeReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 /* Enhanced Interactive Links, Navigation & Buttons */
@@ -5380,8 +5382,8 @@ select:focus {
   clip-path: inset(8% 0 0 0);
   transform: scale(1.045);
   transition:
-    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heritage-intro.is-reveal-ready.is-visible .heritage-intro-media img {
@@ -5391,11 +5393,11 @@ select:focus {
 
 .heritage-intro.is-reveal-ready .heritage-benefit-item {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(0.14s + var(--stagger, 0) * 0.06s);
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s);
 }
 
 .heritage-intro.is-reveal-ready.is-visible .heritage-benefit-item {
@@ -5409,11 +5411,11 @@ select:focus {
 
 .stats.is-reveal-ready>div {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--stagger, 0) * 0.07s);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger, 0) * 0.03s);
 }
 
 .stats.is-reveal-ready.is-visible>div {
@@ -5423,18 +5425,18 @@ select:focus {
 
 .rig-showcase.is-reveal-ready .rig-showcase-copy {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
   transition:
-    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rig-showcase.is-reveal-ready .rig-viewer-wrap {
   opacity: 0;
-  transform: translateY(16px) scale(0.965);
+  transform: translateY(12px) scale(0.975);
   transition:
-    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
 }
 
 .rig-showcase.is-reveal-ready.is-visible .rig-showcase-copy,
@@ -5445,23 +5447,23 @@ select:focus {
 
 .services-home.is-reveal-ready .section-heading {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-home.is-reveal-ready .service-row {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.25s ease,
     color 0.25s ease,
     border-color 0.25s ease,
     background-color 0.25s ease;
-  transition-delay: calc(0.08s + var(--stagger, 0) * 0.07s), calc(0.08s + var(--stagger, 0) * 0.07s), 0s, 0s, 0s, 0s;
+  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s, 0s, 0s, 0s;
 }
 
 .services-home.is-reveal-ready.is-visible .section-heading,
@@ -5473,30 +5475,30 @@ select:focus {
 .service-gallery.is-reveal-ready .gallery-header,
 .service-gallery.is-reveal-ready .gallery-tabs {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-gallery.is-reveal-ready .gallery-tabs {
-  transition-delay: 0.08s;
+  transition-delay: 0.04s;
 }
 
 .service-gallery.is-reveal-ready .gallery-card {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease;
-  transition-delay: calc(0.1s + var(--stagger, 0) * 0.07s), calc(0.1s + var(--stagger, 0) * 0.07s), 0s;
+  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s;
 }
 
 .service-gallery.is-reveal-ready .gallery-card-media {
   clip-path: inset(10% 0 0 0);
-  transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(0.12s + var(--stagger, 0) * 0.07s);
+  transition: clip-path 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.04s + var(--stagger, 0) * 0.03s);
 }
 
 .service-gallery.is-reveal-ready.is-visible .gallery-header,
@@ -5522,19 +5524,19 @@ select:focus {
 
 .proud-members.is-reveal-ready .proud-members-title {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .proud-members.is-reveal-ready .proud-member-item {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(0.06s + var(--stagger, 0) * 0.07s);
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.02s + var(--stagger, 0) * 0.03s);
 }
 
 .proud-members.is-reveal-ready.is-visible .proud-members-title,
@@ -5549,19 +5551,19 @@ select:focus {
 .cta-strip.is-reveal-ready>div,
 .cta-strip.is-reveal-ready .button {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .testimonials.is-reveal-ready .testimonial-stage,
 .cta-strip.is-reveal-ready .button {
-  transition-delay: 0.1s;
+  transition-delay: 0.04s;
 }
 
 .testimonials.is-reveal-ready .testimonial-controls {
-  transition-delay: 0.18s;
+  transition-delay: 0.08s;
 }
 
 .testimonials.is-reveal-ready.is-visible .testimonials-header,

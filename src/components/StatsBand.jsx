@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const STATS = [
@@ -8,12 +8,12 @@ const STATS = [
   { start: 0, target: 3, suffix: '', label: 'Generations of family service' },
 ];
 
-export default function StatsBand() {
+function StatsBand() {
   const { ref, revealClass, isVisible, revealEnabled } = useRevealOnScroll({
-    threshold: 0.25,
-    rootMargin: '0px 0px -24px 0px',
+    threshold: 0.15,
+    rootMargin: '0px 0px 0px 0px',
   });
-  const [counts, setCounts] = useState(() => STATS.map((s) => s.target));
+  const valueRefs = useRef([]);
   const hasCountedRef = useRef(false);
 
   useEffect(() => {
@@ -25,7 +25,10 @@ export default function StatsBand() {
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
       hasCountedRef.current = true;
-      setCounts(STATS.map((s) => s.target));
+      STATS.forEach((stat, idx) => {
+        const el = valueRefs.current[idx];
+        if (el) el.textContent = `${stat.target}${stat.suffix}`;
+      });
       return undefined;
     }
 
@@ -39,16 +42,27 @@ export default function StatsBand() {
       const elapsed = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - elapsed, 3);
 
-      setCounts(
-        STATS.map((s) => Math.round(s.start + (s.target - s.start) * eased))
-      );
+      for (let i = 0; i < STATS.length; i++) {
+        const el = valueRefs.current[i];
+        if (el) {
+          const stat = STATS[i];
+          const val = Math.round(stat.start + (stat.target - stat.start) * eased);
+          el.textContent = `${val}${stat.suffix}`;
+        }
+      }
 
       if (elapsed < 1) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    setCounts(STATS.map((s) => s.start));
+    for (let i = 0; i < STATS.length; i++) {
+      const el = valueRefs.current[i];
+      if (el) {
+        const stat = STATS[i];
+        el.textContent = `${stat.start}${stat.suffix}`;
+      }
+    }
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
@@ -63,8 +77,8 @@ export default function StatsBand() {
     >
       {STATS.map((stat, idx) => (
         <div key={stat.label} style={{ '--stagger': idx }}>
-          <strong>
-            {counts[idx]}
+          <strong ref={(el) => { valueRefs.current[idx] = el; }}>
+            {stat.target}
             {stat.suffix}
           </strong>
           <span>{stat.label}</span>
@@ -73,3 +87,5 @@ export default function StatsBand() {
     </section>
   );
 }
+
+export default memo(StatsBand);

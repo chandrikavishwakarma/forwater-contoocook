@@ -1,7 +1,8 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Droplets } from 'lucide-react';
 
-export default function ServiceCard({ service, variant = 'row', style }) {
+function ServiceCard({ service, variant = 'row', style }) {
   if (variant === 'detail') {
     return (
       <article className="service-detail" id={service.slug} style={style}>
@@ -25,3 +26,5 @@ export default function ServiceCard({ service, variant = 'row', style }) {
     </Link>
   );
 }
+
+export default memo(ServiceCard);

@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown, FileText, Phone } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import QuoteSection from '../components/QuoteSection';
 import CtaStrip from '../components/CtaStrip';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const TROUBLESHOOTING_GUIDES = [
   {
@@ -90,7 +91,7 @@ const WELL_FAQS = [
 ];
 
 function ResourceBand({ id, className = '', ariaLabelledby, children }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.12 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
   return (
     <section
       id={id}
@@ -142,9 +143,12 @@ export default function Resources() {
 
         <figure className="resources-hero-media">
           <div className="resources-media-wrap">
-            <img
+            <ResponsiveImage
               src="/images/resources-crew-field.jpg"
               alt="Contoocook Artesian Well Company service team beside their outfitted well-service trucks in New Hampshire"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
             />
           </div>
           <figcaption className="resources-media-caption">
@@ -250,10 +254,11 @@ export default function Resources() {
 
           <figure className="resources-faq-media">
             <div className="resources-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/pump-service.jpg"
                 alt="Technician checking a residential pressure tank and brass manifold assembly"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="resources-media-caption">
@@ -273,10 +278,11 @@ export default function Resources() {
         <div className="resources-manuals-grid">
           <figure className="resources-manuals-media">
             <div className="resources-media-wrap">
-              <img
+              <ResponsiveImage
                 src="/images/water-testing.jpg"
                 alt="Whole-house water filtration tanks with water quality test equipment"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <figcaption className="resources-media-caption light">

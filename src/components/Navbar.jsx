@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { prefetchRoute } from '../routeLoaders';
 
 const KNOW_MORE_ITEMS = [
   { label: 'Our Story', to: '/history' },
@@ -8,7 +9,7 @@ const KNOW_MORE_ITEMS = [
   { label: 'Open Positions', to: '/open-position' },
 ];
 
-export default function Navbar({ open, onClose }) {
+function Navbar({ open, onClose }) {
   const [knowMoreOpen, setKnowMoreOpen] = useState(false);
   const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
@@ -94,11 +95,21 @@ export default function Navbar({ open, onClose }) {
         Home
       </NavLink>
 
-      <NavLink to="/services" onClick={onClose}>
+      <NavLink
+        to="/services"
+        onClick={onClose}
+        onMouseEnter={() => prefetchRoute('/services')}
+        onFocus={() => prefetchRoute('/services')}
+      >
         Services
       </NavLink>
 
-      <NavLink to="/contact" onClick={onClose}>
+      <NavLink
+        to="/contact"
+        onClick={onClose}
+        onMouseEnter={() => prefetchRoute('/contact')}
+        onFocus={() => prefetchRoute('/contact')}
+      >
         Contact
       </NavLink>
       <div
@@ -148,6 +159,8 @@ export default function Navbar({ open, onClose }) {
                   className="nav-dropdown-item"
                   to={item.to}
                   onClick={handleItemSelect}
+                  onMouseEnter={() => prefetchRoute(item.to)}
+                  onFocus={() => prefetchRoute(item.to)}
                 >
                   <span>{item.label}</span>
                 </NavLink>
@@ -157,11 +170,11 @@ export default function Navbar({ open, onClose }) {
         </div>
       </div>
 
-
-
       <a className="nav-cta" href="tel:6034286060">
         Call for service <ArrowUpRight size={15} />
       </a>
     </nav>
   );
 }
+
+export default memo(Navbar);

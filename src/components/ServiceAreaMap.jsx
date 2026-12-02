@@ -1,15 +1,19 @@
-export default function ServiceAreaMap({
+import { memo } from 'react';
+import ResponsiveImage from './ResponsiveImage';
+
+function ServiceAreaMap({
   alt = 'Contoocook Artesian Well Company service area covering southern and central New Hampshire from Henniker, NH',
   variant = 'services',
 }) {
   return (
     <div className={`nh-map-stage nh-map-stage-${variant}`}>
       <div className="nh-map-canvas">
-        <img
+        <ResponsiveImage
           src="/usa-nh.png"
           alt={alt}
           className="nh-map-img"
           loading="lazy"
+          decoding="async"
         />
         <span
           className="nh-map-marker"
@@ -34,3 +38,4 @@ export default function ServiceAreaMap({
   );
 }
 
+export default memo(ServiceAreaMap);

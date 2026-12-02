@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { company } from '../data/site';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from '../components/Button';
 import CtaStrip from '../components/CtaStrip';
 import ServiceAreaMap from '../components/ServiceAreaMap';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const SUBJECT_OPTIONS = [
   'Water Well Drilling',
@@ -24,7 +25,7 @@ const INITIAL_FORM = {
 };
 
 function ContactBand({ id, className = '', ariaLabelledby, children }) {
-  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.12 });
+  const { ref, revealClass } = useRevealOnScroll({ threshold: 0.04 });
   return (
     <section
       id={id}
@@ -63,6 +64,15 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | submitting | drafted
   const [mailtoHref, setMailtoHref] = useState('');
+  const submitTimerRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleChange = (event) => {
     const { name, type, value, checked } = event.target;
@@ -111,7 +121,11 @@ export default function Contact() {
 
     setMailtoHref(href);
 
-    window.setTimeout(() => {
+    if (submitTimerRef.current) {
+      window.clearTimeout(submitTimerRef.current);
+    }
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = 0;
       setStatus('drafted');
       window.location.href = href;
     }, 250);
@@ -146,9 +160,12 @@ export default function Contact() {
 
         <figure className="contact-hero-media">
           <div className="contact-media-wrap">
-            <img
+            <ResponsiveImage
               src="/images/resources-crew-field.jpg"
               alt="Contoocook Artesian Well Company crew standing beside their service fleet in New Hampshire"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
             />
           </div>
           <figcaption className="contact-media-caption">
