@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from 'react';
  * transition once when below-the-fold sections enter the viewport.
  */
 export function useRevealOnScroll({
-  threshold = 0.04,
-  rootMargin = '0px 0px 40px 0px',
+  threshold = 0.05,
+  rootMargin = '0px 0px -20px 0px',
 } = {}) {
   const ref = useRef(null);
   const [revealState, setRevealState] = useState({ enabled: false, visible: true });

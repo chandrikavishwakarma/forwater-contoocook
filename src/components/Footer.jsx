@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { company } from '../data/site';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const FOOTER_LINKS = [
   { label: 'Home', to: '/' },
@@ -18,8 +19,13 @@ const FOOTER_LINKS = [
 const CURRENT_YEAR = new Date().getFullYear();
 
 function Footer() {
+  const { ref, revealClass } = useRevealOnScroll({
+    threshold: 0.04,
+    rootMargin: '0px 0px 0px 0px',
+  });
+
   return (
-    <footer className="footer">
+    <footer ref={ref} className={['footer', revealClass].filter(Boolean).join(' ')}>
       <div className="footer-main">
         <div className="footer-brand">
           <span className="eyebrow">A NAME YOU CAN TRUST</span>

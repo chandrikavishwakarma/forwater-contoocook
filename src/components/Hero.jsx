@@ -10,9 +10,10 @@ function Hero() {
       <div className="hero-content">
         <span className="eyebrow light">Family-owned service · New Hampshire</span>
         <h1>
-          Water is essential.
-          <br />
-          <em className="hero-highlight">Trust is everything.</em>
+          <span className="hero-line">Water is essential.</span>
+          <span className="hero-line hero-line-2">
+            <em className="hero-highlight">Trust is everything.</em>
+          </span>
         </h1>
         <p>
           Dependable well drilling, pump service and water treatment — serving southern and

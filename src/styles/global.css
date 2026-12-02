@@ -758,8 +758,8 @@ select:focus {
 .heritage-intro.is-reveal-ready .heritage-intro-media,
 .heritage-intro.is-reveal-ready .heritage-intro-content {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heritage-intro.is-reveal-ready.is-visible .heritage-intro-media,
@@ -2494,21 +2494,52 @@ select:focus {
 .service-chapter.is-reveal-ready .service-chapter-frame,
 .service-chapter.is-reveal-ready .service-chapter-copy {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-overview.is-reveal-ready .services-area-card,
 .service-chapter.is-reveal-ready .service-chapter-copy {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .services-overview.is-reveal-ready.is-visible .services-overview-list-wrap,
 .services-overview.is-reveal-ready.is-visible .services-area-card,
 .service-chapter.is-reveal-ready.is-visible .service-chapter-frame,
 .service-chapter.is-reveal-ready.is-visible .service-chapter-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.services-overview.is-reveal-ready .services-index-card {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.services-overview.is-reveal-ready.is-visible .services-index-card {
+  opacity: 1;
+  transform: translateY(0);
+  animation: scrollCardRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--stagger, 0) * 0.05s) backwards;
+}
+
+.services-overview.is-reveal-ready.is-visible .services-index-card:hover {
+  transform: translateY(-2px);
+}
+
+.service-chapter.is-reveal-ready .service-numbered-list li,
+.service-chapter.is-reveal-ready .service-checklist li {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.05s + var(--stagger, 0) * 0.04s);
+}
+
+.service-chapter.is-reveal-ready.is-visible .service-numbered-list li,
+.service-chapter.is-reveal-ready.is-visible .service-checklist li {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2903,17 +2934,17 @@ select:focus {
 .history-ski-program.is-reveal-ready .history-program-header,
 .quote.is-reveal-ready {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .history-founded.is-reveal-ready .history-copy,
 .history-legacy.is-reveal-ready .history-portraits,
 .history-tradition.is-reveal-ready .history-truck-frame,
 .history-pats-peak.is-reveal-ready .history-pats-card {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .history-founded.is-reveal-ready.is-visible .history-archival-frame,
@@ -2930,27 +2961,51 @@ select:focus {
   transform: translateY(0);
 }
 
-.history-tradition.is-reveal-ready .history-pillar-item,
-.history-ski-program.is-reveal-ready .history-program-card {
+.history-legacy.is-reveal-ready .history-portrait-card {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(16px);
   transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
-  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s;
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.05s;
 }
 
-.history-tradition.is-reveal-ready.is-visible .history-pillar-item,
-.history-ski-program.is-reveal-ready.is-visible .history-program-card:not(:hover) {
+.history-legacy.is-reveal-ready .history-portrait-card.offset {
+  transition-delay: 0.13s;
+}
+
+.history-legacy.is-reveal-ready.is-visible .history-portrait-card {
   opacity: 1;
   transform: translateY(0);
 }
 
-.history-ski-program.is-reveal-ready.is-visible .history-program-card:hover {
+.history-tradition.is-reveal-ready .history-pillar-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.04s + var(--stagger, 0) * 0.05s);
+}
+
+.history-tradition.is-reveal-ready.is-visible .history-pillar-item {
   opacity: 1;
+  transform: translateY(0);
+}
+
+.history-ski-program.is-reveal-ready .history-program-card {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.history-ski-program.is-reveal-ready.is-visible .history-program-card {
+  opacity: 1;
+  transform: translateY(0);
+  animation: scrollCardRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--stagger, 0) * 0.05s) backwards;
+}
+
+.history-ski-program.is-reveal-ready.is-visible .history-program-card:hover {
   transform: translateY(-2px);
-  transition-delay: 0s;
 }
 
 /* Resources Page */
@@ -3357,15 +3412,15 @@ select:focus {
 .resources-manuals.is-reveal-ready .resources-manuals-media,
 .resources-manuals.is-reveal-ready .resources-manuals-copy {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .resources-faq.is-reveal-ready .resources-faq-media,
 .resources-manuals.is-reveal-ready .resources-manuals-copy {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .resources-guides.is-reveal-ready.is-visible .resources-section-header,
@@ -3379,24 +3434,28 @@ select:focus {
 
 .resources-guides.is-reveal-ready .resources-guide-card {
   opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    background-color 0.25s ease;
-  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s, 0s;
+  transform: translateY(16px);
 }
 
-.resources-guides.is-reveal-ready.is-visible .resources-guide-card:not(:hover) {
+.resources-guides.is-reveal-ready.is-visible .resources-guide-card {
   opacity: 1;
   transform: translateY(0);
+  animation: scrollCardRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.04s + var(--stagger, 0) * 0.05s) backwards;
 }
 
 .resources-guides.is-reveal-ready.is-visible .resources-guide-card:hover {
-  opacity: 1;
   transform: translateY(-2px);
-  transition-delay: 0s;
+}
+
+.resources-manuals.is-reveal-ready .resources-manual-row {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.resources-manuals.is-reveal-ready.is-visible .resources-manual-row {
+  opacity: 1;
+  transform: translateY(0);
+  animation: scrollCardRise 0.44s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--stagger, 0) * 0.05s) backwards;
 }
 
 /* Contact Page */
@@ -3885,16 +3944,16 @@ select:focus {
 .contact-location.is-reveal-ready .contact-location-card,
 .contact-location.is-reveal-ready .contact-map-frame {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-availability.is-reveal-ready .contact-hours-stack,
 .contact-form-section.is-reveal-ready .contact-form-card,
 .contact-location.is-reveal-ready .contact-map-frame {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .contact-availability.is-reveal-ready.is-visible .contact-availability-copy,
@@ -4357,17 +4416,17 @@ select:focus {
 .careers-environment.is-reveal-ready .careers-env-header,
 .careers-environment.is-reveal-ready .careers-env-gallery {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .careers-intro.is-reveal-ready .careers-copy,
 .careers-openings.is-reveal-ready .careers-openings-panel,
 .careers-guidance.is-reveal-ready .careers-process-col,
 .careers-environment.is-reveal-ready .careers-env-gallery {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .careers-intro.is-reveal-ready.is-visible .careers-frame,
@@ -4387,26 +4446,33 @@ select:focus {
 .careers-nature.is-reveal-ready .careers-nature-card,
 .careers-areas.is-reveal-ready .careers-area-card {
   opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    background-color 0.25s ease;
-  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s, 0s;
+  transform: translateY(16px);
 }
 
-.careers-nature.is-reveal-ready.is-visible .careers-nature-card:not(:hover),
-.careers-areas.is-reveal-ready.is-visible .careers-area-card:not(:hover) {
+.careers-nature.is-reveal-ready.is-visible .careers-nature-card,
+.careers-areas.is-reveal-ready.is-visible .careers-area-card {
   opacity: 1;
   transform: translateY(0);
+  animation: scrollCardRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.04s + var(--stagger, 0) * 0.05s) backwards;
 }
 
 .careers-nature.is-reveal-ready.is-visible .careers-nature-card:hover,
 .careers-areas.is-reveal-ready.is-visible .careers-area-card:hover {
-  opacity: 1;
   transform: translateY(-2px);
-  transition-delay: 0s;
+}
+
+.careers-guidance.is-reveal-ready .careers-step-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.05s + var(--stagger, 0) * 0.05s);
+}
+
+.careers-guidance.is-reveal-ready.is-visible .careers-step-item {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Responsive Breakpoints */
@@ -5200,7 +5266,19 @@ select:focus {
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollCardRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
 
   to {
@@ -5212,7 +5290,7 @@ select:focus {
 @keyframes heroFrameReveal {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: translateY(18px) scale(0.98);
   }
 
   to {
@@ -5255,24 +5333,36 @@ select:focus {
   }
 }
 
-.hero .eyebrow.light {
-  animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+.hero-frame {
+  animation: heroFrameReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
-.hero h1 {
-  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+.hero .eyebrow.light {
+  animation: heroFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero h1 .hero-line {
+  animation: heroFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero h1 .hero-line-2 {
+  animation-delay: 0.18s;
 }
 
 .hero-content>p {
-  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  animation: heroFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
 
-.hero-actions {
-  animation: heroFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+.hero-actions > :nth-child(1) {
+  animation: heroFadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.34s backwards;
 }
 
-.hero-frame {
-  animation: heroFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+.hero-actions > :nth-child(2) {
+  animation: heroFadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.42s backwards;
 }
 
 .hero-frame-media {
@@ -5286,7 +5376,7 @@ select:focus {
 }
 
 .heritage-badge {
-  animation: heroBadgeReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: heroBadgeReveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.46s backwards;
 }
 
 /* Enhanced Interactive Links, Navigation & Buttons */
@@ -5382,8 +5472,8 @@ select:focus {
   clip-path: inset(8% 0 0 0);
   transform: scale(1.045);
   transition:
-    clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heritage-intro.is-reveal-ready.is-visible .heritage-intro-media img {
@@ -5393,11 +5483,11 @@ select:focus {
 
 .heritage-intro.is-reveal-ready .heritage-benefit-item {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(16px);
   transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s);
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.04s + var(--stagger, 0) * 0.05s);
 }
 
 .heritage-intro.is-reveal-ready.is-visible .heritage-benefit-item {
@@ -5411,11 +5501,11 @@ select:focus {
 
 .stats.is-reveal-ready>div {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(16px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--stagger, 0) * 0.03s);
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger, 0) * 0.05s);
 }
 
 .stats.is-reveal-ready.is-visible>div {
@@ -5425,18 +5515,18 @@ select:focus {
 
 .rig-showcase.is-reveal-ready .rig-showcase-copy {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rig-showcase.is-reveal-ready .rig-viewer-wrap {
   opacity: 0;
-  transform: translateY(12px) scale(0.975);
+  transform: translateY(18px) scale(0.975);
   transition:
-    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+    opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+    transform 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
 }
 
 .rig-showcase.is-reveal-ready.is-visible .rig-showcase-copy,
@@ -5447,71 +5537,66 @@ select:focus {
 
 .services-home.is-reveal-ready .section-heading {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-home.is-reveal-ready .service-row {
   opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    background-color 0.25s ease;
-  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s, 0s, 0s, 0s;
+  transform: translateY(14px);
 }
 
-.services-home.is-reveal-ready.is-visible .section-heading,
+.services-home.is-reveal-ready.is-visible .section-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .services-home.is-reveal-ready.is-visible .service-row {
   opacity: 1;
   transform: translateY(0);
+  animation: scrollCardRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.04s + var(--stagger, 0) * 0.05s) backwards;
 }
 
 .service-gallery.is-reveal-ready .gallery-header,
 .service-gallery.is-reveal-ready .gallery-tabs {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-gallery.is-reveal-ready .gallery-tabs {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .service-gallery.is-reveal-ready .gallery-card {
   opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
-  transition-delay: calc(0.03s + var(--stagger, 0) * 0.03s), calc(0.03s + var(--stagger, 0) * 0.03s), 0s;
+  transform: translateY(18px);
 }
 
 .service-gallery.is-reveal-ready .gallery-card-media {
   clip-path: inset(10% 0 0 0);
-  transition: clip-path 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(0.04s + var(--stagger, 0) * 0.03s);
+  transition: clip-path 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.06s + var(--stagger, 0) * 0.05s);
 }
 
 .service-gallery.is-reveal-ready.is-visible .gallery-header,
-.service-gallery.is-reveal-ready.is-visible .gallery-tabs,
-.service-gallery.is-reveal-ready.is-visible .gallery-card:not(:hover) {
+.service-gallery.is-reveal-ready.is-visible .gallery-tabs {
   opacity: 1;
   transform: translateY(0);
 }
 
-.service-gallery.is-reveal-ready.is-visible .gallery-card:hover {
+.service-gallery.is-reveal-ready.is-visible .gallery-card {
   opacity: 1;
+  transform: translateY(0);
+  animation: scrollCardRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--stagger, 0) * 0.05s) backwards;
+}
+
+.service-gallery.is-reveal-ready.is-visible .gallery-card:hover {
   transform: translateY(-3px);
-  transition-delay: 0s;
 }
 
 .service-gallery.is-reveal-ready.is-visible .gallery-card-media {
@@ -5524,19 +5609,19 @@ select:focus {
 
 .proud-members.is-reveal-ready .proud-members-title {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(14px);
   transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .proud-members.is-reveal-ready .proud-member-item {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(14px);
   transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(0.02s + var(--stagger, 0) * 0.03s);
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.04s + var(--stagger, 0) * 0.05s);
 }
 
 .proud-members.is-reveal-ready.is-visible .proud-members-title,
@@ -5551,19 +5636,19 @@ select:focus {
 .cta-strip.is-reveal-ready>div,
 .cta-strip.is-reveal-ready .button {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .testimonials.is-reveal-ready .testimonial-stage,
 .cta-strip.is-reveal-ready .button {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 
 .testimonials.is-reveal-ready .testimonial-controls {
-  transition-delay: 0.08s;
+  transition-delay: 0.12s;
 }
 
 .testimonials.is-reveal-ready.is-visible .testimonials-header,
@@ -5571,6 +5656,37 @@ select:focus {
 .testimonials.is-reveal-ready.is-visible .testimonial-controls,
 .cta-strip.is-reveal-ready.is-visible>div,
 .cta-strip.is-reveal-ready.is-visible .button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer.is-reveal-ready .footer-brand,
+.footer.is-reveal-ready .footer-contact,
+.footer.is-reveal-ready .footer-nav,
+.footer.is-reveal-ready .footer-bottom {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer.is-reveal-ready .footer-contact {
+  transition-delay: 0.06s;
+}
+
+.footer.is-reveal-ready .footer-nav {
+  transition-delay: 0.1s;
+}
+
+.footer.is-reveal-ready .footer-bottom {
+  transition-delay: 0.14s;
+}
+
+.footer.is-reveal-ready.is-visible .footer-brand,
+.footer.is-reveal-ready.is-visible .footer-contact,
+.footer.is-reveal-ready.is-visible .footer-nav,
+.footer.is-reveal-ready.is-visible .footer-bottom {
   opacity: 1;
   transform: translateY(0);
 }
