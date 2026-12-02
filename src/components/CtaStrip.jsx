@@ -1,7 +1,7 @@
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from './Button';
 
-export default function CtaStrip({ eyebrow, title, href, ctaContent }) {
+export default function CtaStrip({ eyebrow, title, href, to, ctaContent }) {
   const { ref, revealClass } = useRevealOnScroll({ threshold: 0.2 });
 
   return (
@@ -13,7 +13,7 @@ export default function CtaStrip({ eyebrow, title, href, ctaContent }) {
         <span className="eyebrow light">{eyebrow}</span>
         <h2>{title}</h2>
       </div>
-      <Button href={href} variant="primary">
+      <Button to={to} href={href} variant="primary">
         {ctaContent}
       </Button>
     </section>
