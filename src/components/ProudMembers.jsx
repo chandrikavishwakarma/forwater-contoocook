@@ -54,7 +54,12 @@ export default function ProudMembers() {
                 rel="noopener noreferrer"
                 aria-label={icon.label}
               >
-                <img src={icon.src} alt={icon.alt} loading="lazy" />
+                <img
+                  src={icon.src}
+                  alt={icon.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
             </div>
           ))}
