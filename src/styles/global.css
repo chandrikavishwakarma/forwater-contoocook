@@ -1,13 +1,18 @@
 :root {
-  --color-midnight: #0B192C;
-  --color-alabaster: #F8F7F4;
-  --color-champagne: #C5A467;
-  --color-mist: #E6EBF1;
-  --color-plum: #6F2E6A;
+  --color-midnight-ink: #0B192C;
+  --color-warm-alabaster: #F8F7F4;
+  --color-champagne-gold: #C5A467;
+  --color-mist-blue-grey: #E6EBF1;
+  --color-rich-plum: #6F2E6A;
+  --color-midnight: var(--color-midnight-ink);
+  --color-alabaster: var(--color-warm-alabaster);
+  --color-champagne: var(--color-champagne-gold);
+  --color-mist: var(--color-mist-blue-grey);
+  --color-plum: var(--color-rich-plum);
 
   font-family: 'DM Sans', sans-serif;
-  color: var(--color-midnight);
-  background: var(--color-alabaster);
+  color: var(--color-midnight-ink);
+  background: var(--color-warm-alabaster);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -22,8 +27,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-alabaster);
-  color: var(--color-midnight);
+  background: var(--color-warm-alabaster);
+  color: var(--color-midnight-ink);
 }
 
 a {
@@ -40,9 +45,9 @@ input,
 textarea,
 select {
   font: inherit;
-  color: var(--color-midnight);
-  background: var(--color-mist);
-  border: 1px solid var(--color-champagne);
+  color: var(--color-midnight-ink);
+  background: var(--color-mist-blue-grey);
+  border: 1px solid var(--color-champagne-gold);
   padding: 12px 14px;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -50,23 +55,23 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-champagne-gold);
   outline-offset: 2px;
-  border-color: var(--color-champagne);
-  background: var(--color-alabaster);
+  border-color: var(--color-champagne-gold);
+  background: var(--color-warm-alabaster);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-champagne-gold);
   outline-offset: 2px;
 }
 
 /* Top Utility Bar */
 .topline {
   height: 34px;
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-bottom: 1px solid var(--color-champagne);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-bottom: 1px solid var(--color-champagne-gold);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -80,16 +85,16 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-alabaster);
+  color: var(--color-warm-alabaster);
   transition: color 0.2s ease;
 }
 
 .topline a svg {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .topline a:hover {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 /* Header and Navigation */
@@ -137,20 +142,20 @@ select:focus {
 .brand-mark {
   width: 46px;
   height: 46px;
-  border: 1px solid var(--color-champagne);
-  background: var(--color-alabaster);
+  border: 1px solid var(--color-champagne-gold);
+  background: var(--color-warm-alabaster);
   display: grid;
   place-items: center;
   font-family: 'Cormorant Garamond', serif;
   font-size: 16px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   letter-spacing: -0.05em;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .brand:hover .brand-mark {
-  border-color: var(--color-midnight);
-  background: var(--color-mist);
+  border-color: var(--color-midnight-ink);
+  background: var(--color-mist-blue-grey);
 }
 
 .brand b,
@@ -163,14 +168,14 @@ select:focus {
   font-size: 18px;
   letter-spacing: 0.12em;
   font-weight: 600;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .brand small {
   font-size: 8px;
   letter-spacing: 0.24em;
   margin-top: 4px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .nav {
@@ -183,7 +188,7 @@ select:focus {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   padding: 6px 0;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -191,17 +196,17 @@ select:focus {
 
 .nav>a:not(.nav-cta).active,
 .nav>a:not(.nav-cta):hover {
-  color: var(--color-midnight);
-  border-bottom-color: var(--color-champagne);
+  color: var(--color-midnight-ink);
+  border-bottom-color: var(--color-champagne-gold);
 }
 
 .nav-cta {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border: 1px solid var(--color-midnight);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border: 1px solid var(--color-midnight-ink);
   padding: 14px 18px;
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -210,16 +215,16 @@ select:focus {
 }
 
 .nav-cta:hover {
-  background: var(--color-champagne);
-  color: var(--color-midnight);
-  border-color: var(--color-champagne);
+  background: var(--color-champagne-gold);
+  color: var(--color-midnight-ink);
+  border-color: var(--color-champagne-gold);
 }
 
 .menu-toggle {
   display: none;
   background: none;
   border: 0;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 /* Homepage Hero */
@@ -232,10 +237,10 @@ select:focus {
   align-items: center;
   gap: clamp(28px, 3.8vw, 52px);
   padding: 85px 6.5% 120px;
-  background: var(--color-mist);
-  border-bottom: 1px solid var(--color-champagne);
+  background: var(--color-mist-blue-grey);
+  border-bottom: 1px solid var(--color-champagne-gold);
   overflow-x: clip;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .hero-content {
@@ -248,8 +253,8 @@ select:focus {
 .hero-frame {
   position: relative;
   margin: 0;
-  background: var(--color-alabaster);
-  border: 1px solid var(--color-champagne);
+  background: var(--color-warm-alabaster);
+  border: 1px solid var(--color-champagne-gold);
   border-radius: 3px;
   padding: 14px;
   box-shadow: 0 12px 32px rgba(11, 25, 44, 0.08);
@@ -282,6 +287,38 @@ select:focus {
   border-radius: 2px;
 }
 
+.hero-inset {
+  position: absolute;
+  left: -20px;
+  bottom: 50px;
+  width: clamp(138px, 28%, 184px);
+  padding: 7px;
+  background: var(--color-warm-alabaster);
+  border: 1px solid rgba(197, 164, 103, 0.4);
+  border-radius: 3px;
+  box-shadow: 0 16px 34px -12px rgba(11, 25, 44, 0.28), 0 4px 12px rgba(11, 25, 44, 0.12);
+  transform: rotate(-2.2deg);
+  z-index: 4;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  animation: heroInsetReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.hero-inset:hover {
+  transform: rotate(-0.8deg) scale(1.02);
+  box-shadow: 0 20px 38px -12px rgba(11, 25, 44, 0.34), 0 6px 16px rgba(11, 25, 44, 0.16);
+}
+
+.hero-inset-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 1px solid var(--color-champagne-gold);
+  border-radius: 2px;
+  filter: saturate(0.95) contrast(1.03);
+}
+
 .hero-frame-caption {
   display: flex;
   align-items: center;
@@ -290,16 +327,16 @@ select:focus {
   flex-wrap: wrap;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--color-champagne);
+  border-top: 1px solid var(--color-champagne-gold);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .hero-frame-dot {
-  color: var(--color-plum);
+  color: var(--color-rich-plum);
   font-size: 13px;
   line-height: 1;
   padding: 0 3px;
@@ -309,16 +346,16 @@ select:focus {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   font-weight: 600;
 }
 
 .eyebrow.light {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .hero .eyebrow.light {
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .hero h1,
@@ -335,7 +372,7 @@ select:focus {
 .feature-copy h2 em,
 .footer-top h2 em {
   font-weight: 400;
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .hero h1 {
@@ -345,13 +382,13 @@ select:focus {
 }
 
 .hero h1 em {
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .hero-content>p {
   font-size: 16px;
   line-height: 1.85;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   max-width: 520px;
   margin: 22px 0 30px;
 }
@@ -380,53 +417,53 @@ select:focus {
 }
 
 .button-primary {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border: 1px solid var(--color-champagne);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border: 1px solid var(--color-champagne-gold);
 }
 
 .button-primary:hover {
-  background: var(--color-champagne);
-  color: var(--color-midnight);
-  border-color: var(--color-champagne);
+  background: var(--color-champagne-gold);
+  color: var(--color-midnight-ink);
+  border-color: var(--color-champagne-gold);
 }
 
 .button-secondary {
-  background: var(--color-champagne);
-  color: var(--color-midnight);
-  border: 1px solid var(--color-champagne);
+  background: var(--color-champagne-gold);
+  color: var(--color-midnight-ink);
+  border: 1px solid var(--color-champagne-gold);
 }
 
 .button-secondary:hover {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-color: var(--color-champagne);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-color: var(--color-champagne-gold);
 }
 
 .button-outline {
-  border: 1px solid var(--color-champagne);
-  color: var(--color-alabaster);
+  border: 1px solid var(--color-champagne-gold);
+  color: var(--color-warm-alabaster);
   background: transparent;
 }
 
 .button-outline:hover {
-  background: var(--color-champagne);
-  border-color: var(--color-champagne);
-  color: var(--color-midnight);
+  background: var(--color-champagne-gold);
+  border-color: var(--color-champagne-gold);
+  color: var(--color-midnight-ink);
 }
 
 .text-link {
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: var(--color-midnight);
-  border-bottom: 1px solid var(--color-champagne);
+  color: var(--color-midnight-ink);
+  border-bottom: 1px solid var(--color-champagne-gold);
   padding-bottom: 5px;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .text-link:hover {
-  color: var(--color-midnight);
-  border-bottom-color: var(--color-midnight);
+  color: var(--color-rich-plum);
+  border-bottom-color: var(--color-rich-plum);
 }
 
 .hero-note {
@@ -435,18 +472,18 @@ select:focus {
   bottom: 32px;
   font-size: 9px;
   letter-spacing: 0.18em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .hero-note span {
   padding: 0 8px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 /* Content Sections */
 .section-pad {
   padding: 110px 6.5%;
-  background: var(--color-alabaster);
+  background: var(--color-warm-alabaster);
 }
 
 .intro-grid {
@@ -470,7 +507,7 @@ select:focus {
 .section-heading h2,
 .history-copy h2,
 .heritage-note h2 {
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .intro-grid h2 em,
@@ -480,7 +517,7 @@ select:focus {
 .page-intro h1 em,
 .cta-strip h2 em {
   font-weight: 400;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .intro-copy p,
@@ -488,7 +525,7 @@ select:focus {
 .heritage-note p {
   font-size: 14px;
   line-height: 1.95;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 25px;
 }
 
@@ -497,8 +534,8 @@ select:focus {
   align-items: center;
   gap: 13px;
   padding-bottom: 7px;
-  border-bottom: 1px solid var(--color-champagne);
-  color: var(--color-midnight);
+  border-bottom: 1px solid var(--color-champagne-gold);
+  color: var(--color-midnight-ink);
   font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -506,7 +543,8 @@ select:focus {
 }
 
 .under-link:hover {
-  border-bottom-color: var(--color-midnight);
+  color: var(--color-rich-plum);
+  border-bottom-color: var(--color-rich-plum);
 }
 
 /* Homepage Heritage Image & Text Section */
@@ -529,7 +567,7 @@ select:focus {
   border-radius: 3px;
   overflow: hidden;
   border: 1px solid rgba(197, 164, 103, 0.42);
-  background: var(--color-mist);
+  background: var(--color-mist-blue-grey);
   box-shadow: 0 18px 40px -28px rgba(11, 25, 44, 0.25);
 }
 
@@ -548,19 +586,19 @@ select:focus {
 .heritage-intro-title {
   font: 400 clamp(30px, 3.3vw, 44px)/1.08 'Cormorant Garamond', serif;
   letter-spacing: -0.03em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 14px 0 22px;
 }
 
 .heritage-intro-title em {
   font-weight: 400;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .heritage-intro-desc {
   font-size: 15px;
   line-height: 1.9;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 28px;
 }
 
@@ -593,26 +631,26 @@ select:focus {
   gap: 14px;
   align-items: start;
   padding: 13px 0;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-mist-blue-grey);
 }
 
 .heritage-benefit-num {
   font: 600 13px/1.4 'Cormorant Garamond', serif;
   letter-spacing: 0.08em;
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
   padding-top: 2px;
 }
 
 .heritage-benefit-title {
   font: 600 14.5px/1.35 'DM Sans', sans-serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 3px;
 }
 
 .heritage-benefit-desc {
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   opacity: 0.86;
   margin: 0;
 }
@@ -636,9 +674,9 @@ select:focus {
 
 /* Stats Strip (Soft Mist Blue-Grey) */
 .stats {
-  background: var(--color-mist);
-  border-top: 1px solid var(--color-champagne);
-  border-bottom: 1px solid var(--color-champagne);
+  background: var(--color-mist-blue-grey);
+  border-top: 1px solid var(--color-champagne-gold);
+  border-bottom: 1px solid var(--color-champagne-gold);
   padding: 38px 6.5%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -646,7 +684,7 @@ select:focus {
 
 .stats div {
   padding: 5px 24px;
-  border-right: 1px solid var(--color-champagne);
+  border-right: 1px solid var(--color-champagne-gold);
 }
 
 .stats div:first-child {
@@ -660,21 +698,21 @@ select:focus {
 .stats strong {
   display: block;
   font: 500 40px 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .stats span {
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 /* Interactive 3D Drilling Rig Showcase */
 .rig-showcase {
   position: relative;
-  background: var(--color-alabaster);
-  border-bottom: 1px solid var(--color-mist);
+  background: var(--color-warm-alabaster);
+  border-bottom: 1px solid var(--color-mist-blue-grey);
 }
 
 .rig-showcase-grid {
@@ -687,14 +725,14 @@ select:focus {
 .rig-showcase-title {
   font: 400 clamp(38px, 4.4vw, 62px)/1.04 'Cormorant Garamond', serif;
   letter-spacing: -0.035em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 18px 0 20px;
 }
 
 .rig-showcase-desc {
   font-size: 15px;
   line-height: 1.75;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   opacity: 0.88;
   max-width: 46ch;
   margin: 0 0 18px;
@@ -705,7 +743,7 @@ select:focus {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
   margin: 0 0 32px;
 }
 
@@ -730,8 +768,8 @@ select:focus {
   padding: 8px 14px;
   border: 1px solid rgba(11, 25, 44, 0.18);
   border-radius: 4px;
-  background: #FFFFFF;
-  color: var(--color-midnight);
+  background: var(--color-warm-alabaster);
+  color: var(--color-midnight-ink);
   font: 500 12px 'DM Sans', sans-serif;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -739,24 +777,24 @@ select:focus {
 }
 
 .rig-model-btn:hover {
-  border-color: var(--color-champagne);
-  background: var(--color-alabaster);
+  border-color: var(--color-champagne-gold);
+  background: var(--color-mist-blue-grey);
 }
 
 .rig-model-btn:focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-champagne-gold);
   outline-offset: 2px;
 }
 
 .rig-model-btn.active {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-color: var(--color-midnight);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-color: var(--color-midnight-ink);
   box-shadow: 0 6px 16px -10px rgba(11, 25, 44, 0.45);
 }
 
 .rig-model-btn.active svg {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .rig-color-panel {
@@ -777,12 +815,12 @@ select:focus {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .rig-color-active {
   font-size: 12px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   opacity: 0.8;
 }
 
@@ -806,24 +844,24 @@ select:focus {
 
 .rig-swatch:hover {
   transform: translateY(-2px);
-  border-color: var(--color-midnight);
+  border-color: var(--color-midnight-ink);
 }
 
 .rig-swatch:focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-champagne-gold);
   outline-offset: 3px;
 }
 
 .rig-swatch.active {
-  border-color: var(--color-midnight);
-  box-shadow: 0 0 0 2px var(--color-alabaster), 0 0 0 4px var(--color-champagne);
+  border-color: var(--color-midnight-ink);
+  box-shadow: 0 0 0 2px var(--color-warm-alabaster), 0 0 0 4px var(--color-champagne-gold);
 }
 
 .rig-swatch-custom {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: conic-gradient(from 0deg, #D85A17, #C5A467, #24493A, #0B192C, #9E2A2B, #D85A17);
+  background: conic-gradient(from 0deg, var(--color-midnight-ink), var(--color-champagne-gold), var(--color-rich-plum), var(--color-mist-blue-grey), var(--color-midnight-ink));
   overflow: hidden;
 }
 
@@ -831,7 +869,7 @@ select:focus {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  border: 2px solid var(--color-warm-alabaster);
   box-shadow: 0 1px 3px rgba(11, 25, 44, 0.35);
   pointer-events: none;
 }
@@ -856,7 +894,7 @@ select:focus {
   height: clamp(420px, 48vw, 560px);
   border-radius: 6px;
   border: 1px solid rgba(197, 164, 103, 0.5);
-  background: var(--color-mist);
+  background: var(--color-mist-blue-grey);
   box-shadow: 0 24px 50px -28px rgba(11, 25, 44, 0.32);
   overflow: hidden;
 }
@@ -885,7 +923,7 @@ select:focus {
   padding: 24px;
   text-align: center;
   background: rgba(248, 247, 244, 0.92);
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -896,7 +934,7 @@ select:focus {
   height: 28px;
   border-radius: 50%;
   border: 2px solid rgba(11, 25, 44, 0.16);
-  border-top-color: var(--color-champagne);
+  border-top-color: var(--color-champagne-gold);
   animation: rigSpin 0.9s linear infinite;
 }
 
@@ -918,7 +956,7 @@ select:focus {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   opacity: 0.7;
 }
 
@@ -938,8 +976,8 @@ select:focus {
   padding: 0 12px;
   border: 1px solid rgba(11, 25, 44, 0.18);
   border-radius: 4px;
-  background: #FFFFFF;
-  color: var(--color-midnight);
+  background: var(--color-warm-alabaster);
+  color: var(--color-midnight-ink);
   font: 500 11px 'DM Sans', sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -948,19 +986,19 @@ select:focus {
 }
 
 .rig-ctrl-btn:hover {
-  border-color: var(--color-champagne);
-  background: var(--color-alabaster);
+  border-color: var(--color-champagne-gold);
+  background: var(--color-mist-blue-grey);
 }
 
 .rig-ctrl-btn:focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-champagne-gold);
   outline-offset: 2px;
 }
 
 .rig-ctrl-btn.active {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-color: var(--color-midnight);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-color: var(--color-midnight-ink);
 }
 
 /* Home Services List */
@@ -972,7 +1010,7 @@ select:focus {
 }
 
 .service-list {
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-mist-blue-grey);
 }
 
 .service-row {
@@ -981,41 +1019,41 @@ select:focus {
   align-items: center;
   gap: 20px;
   padding: 26px 0;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-mist-blue-grey);
   transition: padding 0.25s ease, color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .service-row:hover {
   padding-left: 12px;
-  background: var(--color-mist);
-  border-bottom-color: var(--color-champagne);
+  background: var(--color-mist-blue-grey);
+  border-bottom-color: var(--color-champagne-gold);
 }
 
 .service-row:hover .service-arrow {
-  color: var(--color-champagne);
+  color: var(--color-rich-plum);
 }
 
 .service-no {
   font-size: 9px;
   letter-spacing: 0.17em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   font-weight: 600;
 }
 
 .service-name {
   font: 500 30px 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .service-tag {
   font-size: 10px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   letter-spacing: 0.06em;
 }
 
 .service-arrow {
   width: 17px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   transition: color 0.25s ease;
 }
 
@@ -1023,10 +1061,10 @@ select:focus {
 .feature-band {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-top: 1px solid var(--color-champagne);
-  border-bottom: 1px solid var(--color-champagne);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-top: 1px solid var(--color-champagne-gold);
+  border-bottom: 1px solid var(--color-champagne-gold);
   min-height: 520px;
 }
 
@@ -1048,19 +1086,19 @@ select:focus {
 
 .feature-copy h2 {
   font-size: clamp(42px, 4.4vw, 62px);
-  color: var(--color-alabaster);
+  color: var(--color-warm-alabaster);
 }
 
 .feature-copy p {
   font-size: 13px;
   line-height: 1.9;
-  color: var(--color-mist);
+  color: var(--color-mist-blue-grey);
   margin: 25px 0 30px;
 }
 
 /* Homepage Four-Service Gallery */
 .service-gallery {
-  background: var(--color-mist);
+  background: var(--color-mist-blue-grey);
   padding: 100px 6.5% 106px;
 }
 
@@ -1074,19 +1112,19 @@ select:focus {
 .gallery-title {
   font: 400 clamp(38px, 4.4vw, 62px)/1.02 'Cormorant Garamond', serif;
   letter-spacing: -0.035em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 18px 0 0;
 }
 
 .gallery-title em {
   font-weight: 400;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .gallery-intro {
   font-size: 14px;
   line-height: 1.85;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0;
   max-width: 440px;
   justify-self: end;
@@ -1097,7 +1135,7 @@ select:focus {
   align-items: center;
   gap: 28px;
   margin: 44px 0 34px;
-  border-bottom: 1px solid var(--color-alabaster);
+  border-bottom: 1px solid var(--color-warm-alabaster);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1115,20 +1153,20 @@ select:focus {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   white-space: nowrap;
   flex-shrink: 0;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .gallery-tab:hover {
-  color: var(--color-plum);
+  color: var(--color-rich-plum);
 }
 
 .gallery-tab.active {
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   font-weight: 600;
-  border-bottom-color: var(--color-champagne);
+  border-bottom-color: var(--color-champagne-gold);
 }
 
 .gallery-grid {
@@ -1156,22 +1194,22 @@ select:focus {
 .gallery-card {
   display: flex;
   flex-direction: column;
-  background: var(--color-alabaster);
-  border: 1px solid var(--color-alabaster);
+  background: var(--color-warm-alabaster);
+  border: 1px solid var(--color-warm-alabaster);
   animation: galleryFadeIn 0.28s ease;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .gallery-card:hover {
   transform: translateY(-3px);
-  border-color: var(--color-champagne);
+  border-color: var(--color-champagne-gold);
 }
 
 .gallery-card-media {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--color-midnight);
+  background: var(--color-midnight-ink);
 }
 
 .gallery-card-media img {
@@ -1191,8 +1229,8 @@ select:focus {
   top: 12px;
   left: 12px;
   padding: 4px 8px;
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1207,14 +1245,14 @@ select:focus {
 
 .gallery-card-body h3 {
   font: 500 26px/1.15 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 10px;
 }
 
 .gallery-card-body p {
   font-size: 13px;
   line-height: 1.75;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 18px;
   flex: 1;
 }
@@ -1228,21 +1266,21 @@ select:focus {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-midnight);
-  border-bottom: 1px solid var(--color-champagne);
+  color: var(--color-midnight-ink);
+  border-bottom: 1px solid var(--color-champagne-gold);
   padding-bottom: 4px;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .gallery-card:hover .gallery-card-link {
-  color: var(--color-plum);
-  border-bottom-color: var(--color-plum);
+  color: var(--color-rich-plum);
+  border-bottom-color: var(--color-rich-plum);
 }
 
 /* Homepage Proud Members Strip */
 .proud-members {
-  background: var(--color-mist);
-  border-top: 1px solid var(--color-alabaster);
+  background: var(--color-mist-blue-grey);
+  border-top: 1px solid var(--color-warm-alabaster);
   padding: 48px 6.5% 56px;
 }
 
@@ -1256,7 +1294,7 @@ select:focus {
 .proud-members-title {
   font: 400 clamp(26px, 2.8vw, 40px)/1.1 'Cormorant Garamond', serif;
   letter-spacing: -0.025em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   text-align: left;
   margin: 0;
   white-space: nowrap;
@@ -1287,6 +1325,19 @@ select:focus {
   object-fit: contain;
 }
 
+.proud-member-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.proud-member-link:hover {
+  opacity: 0.9;
+}
+
 /* Quote Block */
 .quote {
   text-align: center;
@@ -1298,14 +1349,14 @@ select:focus {
   font: 400 clamp(30px, 3.7vw, 48px)/1.2 'Cormorant Garamond', serif;
   letter-spacing: -0.02em;
   margin: 25px auto;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .quote-by {
   font-size: 10px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   font-weight: 600;
 }
 
@@ -1322,14 +1373,14 @@ select:focus {
 .testimonials-title {
   font: 400 clamp(38px, 4.4vw, 62px)/1.04 'Cormorant Garamond', serif;
   letter-spacing: -0.035em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 18px 0 16px;
 }
 
 .testimonials-intro {
   font-size: 14px;
   line-height: 1.85;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 auto;
 }
 
@@ -1341,7 +1392,7 @@ select:focus {
 .testimonial-mark {
   display: block;
   font: 400 56px/0.6 'Cormorant Garamond', serif;
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
   margin-bottom: 18px;
   user-select: none;
 }
@@ -1366,7 +1417,7 @@ select:focus {
 .testimonial-quote {
   font: 400 clamp(23px, 2.6vw, 35px)/1.38 'Cormorant Garamond', serif;
   letter-spacing: -0.015em;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 26px;
 }
 
@@ -1375,11 +1426,11 @@ select:focus {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .testimonial-author span {
-  color: var(--color-plum);
+  color: var(--color-rich-plum);
   margin-right: 4px;
 }
 
@@ -1397,17 +1448,17 @@ select:focus {
   height: 42px;
   display: grid;
   place-items: center;
-  background: var(--color-alabaster);
-  color: var(--color-midnight);
-  border: 1px solid var(--color-midnight);
+  background: var(--color-warm-alabaster);
+  color: var(--color-midnight-ink);
+  border: 1px solid var(--color-midnight-ink);
   padding: 0;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .testimonial-nav-btn:hover {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-color: var(--color-champagne);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-color: var(--color-champagne-gold);
   transform: translateY(-1px);
 }
 
@@ -1424,8 +1475,8 @@ select:focus {
   height: 38px;
   padding: 0 8px;
   background: transparent;
-  color: var(--color-midnight);
-  border: 1px solid var(--color-mist);
+  color: var(--color-midnight-ink);
+  border: 1px solid var(--color-mist-blue-grey);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1433,22 +1484,22 @@ select:focus {
 }
 
 .testimonial-indicator:hover {
-  border-color: var(--color-plum);
-  color: var(--color-plum);
+  border-color: var(--color-rich-plum);
+  color: var(--color-rich-plum);
 }
 
 .testimonial-indicator.active {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
-  border-color: var(--color-champagne);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
+  border-color: var(--color-champagne-gold);
 }
 
 /* CTA Strip (Soft Mist Alternate Surface) */
 .cta-strip {
-  background: var(--color-mist);
-  color: var(--color-midnight);
-  border-top: 1px solid var(--color-champagne);
-  border-bottom: 1px solid var(--color-champagne);
+  background: var(--color-mist-blue-grey);
+  color: var(--color-midnight-ink);
+  border-top: 1px solid var(--color-champagne-gold);
+  border-bottom: 1px solid var(--color-champagne-gold);
   padding: 58px 6.5%;
   display: flex;
   align-items: center;
@@ -1456,19 +1507,19 @@ select:focus {
 }
 
 .cta-strip .eyebrow.light {
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .cta-strip h2 {
   font: 400 clamp(36px, 4vw, 54px)/1 'Cormorant Garamond', serif;
   margin: 12px 0 0;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 /* Footer (Deep Midnight Ink) */
 .footer {
-  background: var(--color-midnight);
-  color: var(--color-alabaster);
+  background: var(--color-midnight-ink);
+  color: var(--color-warm-alabaster);
   padding: 72px 6.5% 22px;
 }
 
@@ -1477,17 +1528,17 @@ select:focus {
   justify-content: space-between;
   align-items: center;
   padding: 0 0 65px;
-  border-bottom: 1px solid var(--color-champagne);
+  border-bottom: 1px solid var(--color-champagne-gold);
 }
 
 .footer .eyebrow {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .footer-top h2 {
   font: 400 52px/1 'Cormorant Garamond', serif;
   margin: 18px 0 0;
-  color: var(--color-alabaster);
+  color: var(--color-warm-alabaster);
 }
 
 .footer-call {
@@ -1495,16 +1546,16 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 16px;
-  color: var(--color-alabaster);
+  color: var(--color-warm-alabaster);
   transition: color 0.2s ease;
 }
 
 .footer-call:hover {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .footer-call svg {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .footer-bottom {
@@ -1514,27 +1565,27 @@ select:focus {
   padding: 22px 0 0;
   font-size: 9px;
   letter-spacing: 0.06em;
-  color: var(--color-mist);
+  color: var(--color-mist-blue-grey);
 }
 
 .footer-bottom a {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
   transition: color 0.2s ease;
 }
 
 .footer-bottom a:hover {
-  color: var(--color-alabaster);
+  color: var(--color-warm-alabaster);
 }
 
 /* Inner Page Intro */
 .page-intro {
   padding: 115px 6.5% 90px;
-  border-bottom: 1px solid var(--color-champagne);
-  background: var(--color-mist);
+  border-bottom: 1px solid var(--color-champagne-gold);
+  background: var(--color-mist-blue-grey);
 }
 
 .page-intro h1 {
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   font-size: clamp(56px, 7vw, 90px);
   margin: 24px 0;
 }
@@ -1542,7 +1593,7 @@ select:focus {
 .page-intro p {
   font-size: 14px;
   line-height: 1.9;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   max-width: 580px;
 }
 
@@ -1557,20 +1608,20 @@ select:focus {
   grid-template-columns: 170px 1fr 70px;
   gap: 35px;
   padding: 48px 0;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-mist-blue-grey);
   align-items: start;
 }
 
 .service-detail h2 {
   font: 500 38px 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 0 0 15px;
 }
 
 .service-detail p {
   font-size: 13px;
   line-height: 1.9;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   max-width: 650px;
 }
 
@@ -1579,14 +1630,14 @@ select:focus {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.13em;
-  color: var(--color-midnight);
-  background: var(--color-mist);
-  border: 1px solid var(--color-champagne);
+  color: var(--color-midnight-ink);
+  background: var(--color-mist-blue-grey);
+  border: 1px solid var(--color-champagne-gold);
   padding: 5px 10px;
 }
 
 .detail-icon {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
   stroke-width: 1.25;
 }
 
@@ -1610,7 +1661,7 @@ select:focus {
   height: 330px;
   object-fit: cover;
   filter: saturate(0.65);
-  border: 1px solid var(--color-champagne);
+  border: 1px solid var(--color-champagne-gold);
 }
 
 .history-images img:nth-child(2) {
@@ -1618,8 +1669,8 @@ select:focus {
 }
 
 .heritage-note {
-  background: var(--color-mist);
-  border-top: 1px solid var(--color-champagne);
+  background: var(--color-mist-blue-grey);
+  border-top: 1px solid var(--color-champagne-gold);
 }
 
 .heritage-note p {
@@ -1631,13 +1682,13 @@ select:focus {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  background: var(--color-mist);
+  background: var(--color-mist-blue-grey);
   padding-top: 1px;
   padding-bottom: 1px;
 }
 
 .resource-card {
-  background: var(--color-alabaster);
+  background: var(--color-warm-alabaster);
   padding: 45px 40px;
   min-height: 260px;
   display: flex;
@@ -1647,19 +1698,19 @@ select:focus {
 }
 
 .resource-card:hover {
-  background: var(--color-mist);
+  background: var(--color-mist-blue-grey);
 }
 
 .resource-card h2 {
   font: 500 32px 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 22px 0 10px;
 }
 
 .resource-card p {
   font-size: 12px;
   line-height: 1.8;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   max-width: 380px;
   flex: 1;
 }
@@ -1677,42 +1728,46 @@ select:focus {
   align-items: center;
   gap: 15px;
   font: 500 clamp(35px, 4.5vw, 60px) 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   margin: 25px 0;
   transition: color 0.2s ease;
 }
 
+.big-phone:hover {
+  color: var(--color-rich-plum);
+}
+
 .big-phone svg {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
 }
 
 .contact-main p {
   font-size: 13px;
   line-height: 1.9;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   max-width: 440px;
   margin-bottom: 25px;
 }
 
 .contact-card {
   padding: 42px;
-  background: var(--color-mist);
-  border: 1px solid var(--color-champagne);
+  background: var(--color-mist-blue-grey);
+  border: 1px solid var(--color-champagne-gold);
 }
 
 .contact-card>svg {
-  color: var(--color-champagne);
+  color: var(--color-champagne-gold);
   margin-bottom: 25px;
 }
 
 .contact-card h2 {
   font: 500 30px 'Cormorant Garamond', serif;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
 }
 
 .contact-card p {
   font-size: 13px;
-  color: var(--color-midnight);
+  color: var(--color-midnight-ink);
   line-height: 1.8;
   margin-bottom: 25px;
 }
@@ -1770,6 +1825,13 @@ select:focus {
     height: 108px;
     top: -20px;
     right: -12px;
+  }
+
+  .hero-inset {
+    left: -14px;
+    bottom: 50px;
+    width: clamp(132px, 28%, 172px);
+    padding: 6px;
   }
 
   .section-pad {
@@ -1895,7 +1957,7 @@ select:focus {
 
   .nav>a:not(.nav-cta) {
     padding: 14px 0;
-    border-bottom: 1px solid var(--color-mist);
+    border-bottom: 1px solid var(--color-mist-blue-grey);
     font-size: 11px;
   }
 
@@ -1941,6 +2003,13 @@ select:focus {
     height: 88px;
     top: -18px;
     right: -6px;
+  }
+
+  .hero-inset {
+    left: 6px;
+    bottom: 46px;
+    width: clamp(104px, 31%, 138px);
+    padding: 5px;
   }
 
   .hero-frame-caption {
@@ -2248,6 +2317,17 @@ select:focus {
   }
 }
 
+@keyframes heroInsetReveal {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-2.2deg) translateY(0) scale(1);
+  }
+}
+
 @keyframes heroBadgeReveal {
   from {
     opacity: 0;
@@ -2316,7 +2396,7 @@ select:focus {
     right: 0;
     bottom: 0;
     height: 2px;
-    background: var(--color-champagne);
+    background: var(--color-champagne-gold);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);

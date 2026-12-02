@@ -119,7 +119,7 @@ export function WaterSculptureModel({ reducedMotion, onModelLoaded }) {
   });
 
   const waterMaterialProps = {
-    color: '#cce7f7',
+    color: '#E6EBF1',
     transmission: 0.92,
     opacity: 1,
     transparent: true,
@@ -129,13 +129,13 @@ export function WaterSculptureModel({ reducedMotion, onModelLoaded }) {
     metalness: 0.0,
     clearcoat: 1,
     clearcoatRoughness: 0.03,
-    attenuationColor: '#256fa8',
+    attenuationColor: '#0B192C',
     attenuationDistance: 2.6,
     envMapIntensity: 1.65,
   };
 
   const poolMaterialProps = {
-    color: '#9ecde8',
+    color: '#E6EBF1',
     transmission: 0.84,
     opacity: 0.95,
     transparent: true,
@@ -145,7 +145,7 @@ export function WaterSculptureModel({ reducedMotion, onModelLoaded }) {
     metalness: 0.0,
     clearcoat: 1,
     clearcoatRoughness: 0.04,
-    attenuationColor: '#1b588c',
+    attenuationColor: '#0B192C',
     attenuationDistance: 2.2,
     envMapIntensity: 1.4,
     side: THREE.DoubleSide,
@@ -216,45 +216,45 @@ export function WaterPumpModel({ onModelLoaded }) {
       {/* Cast-iron mounting skid */}
       <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
         <boxGeometry args={[3.35, 0.24, 1.78]} />
-        <meshStandardMaterial color="#1B2A3E" metalness={0.62} roughness={0.48} />
+        <meshStandardMaterial color="#0B192C" metalness={0.62} roughness={0.48} />
       </mesh>
       <mesh position={[0, 0.26, 0]} castShadow receiveShadow>
         <boxGeometry args={[3.1, 0.05, 1.56]} />
-        <meshStandardMaterial color="#273A54" metalness={0.68} roughness={0.38} />
+        <meshStandardMaterial color="#0B192C" metalness={0.68} roughness={0.38} />
       </mesh>
 
       {/* Corner mounting bolts */}
       {footCoords.map(([x, y, z], idx) => (
         <mesh key={idx} position={[x, y + 0.14, z]} castShadow>
           <cylinderGeometry args={[0.06, 0.06, 0.1, 6]} />
-          <meshStandardMaterial color="#C8D1DC" metalness={0.85} roughness={0.22} />
+          <meshStandardMaterial color="#E6EBF1" metalness={0.85} roughness={0.22} />
         </mesh>
       ))}
 
       {/* Motor mounting saddle */}
       <mesh position={[-0.68, 0.45, 0]} castShadow receiveShadow>
         <boxGeometry args={[1.25, 0.34, 1.02]} />
-        <meshStandardMaterial color="#142338" metalness={0.55} roughness={0.52} />
+        <meshStandardMaterial color="#0B192C" metalness={0.55} roughness={0.52} />
       </mesh>
 
       {/* Electric motor barrel */}
       <mesh position={[-0.65, 1.08, 0]} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
         <cylinderGeometry args={[0.66, 0.66, 1.62, 40]} />
-        <meshStandardMaterial color="#0F233C" metalness={0.52} roughness={0.36} />
+        <meshStandardMaterial color="#0B192C" metalness={0.52} roughness={0.36} />
       </mesh>
 
       {/* Radial cooling fins */}
       {finOffsets.map((xPos, idx) => (
         <mesh key={idx} position={[xPos - 0.56, 1.08, 0]} rotation={[0, Math.PI / 2, 0]} castShadow>
           <torusGeometry args={[0.66, 0.024, 12, 40]} />
-          <meshStandardMaterial color="#17304F" metalness={0.58} roughness={0.34} />
+          <meshStandardMaterial color="#0B192C" metalness={0.58} roughness={0.34} />
         </mesh>
       ))}
 
       {/* Rear fan cowl */}
       <mesh position={[-1.56, 1.08, 0]} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
         <cylinderGeometry args={[0.62, 0.68, 0.36, 36]} />
-        <meshStandardMaterial color="#182C46" metalness={0.56} roughness={0.4} />
+        <meshStandardMaterial color="#0B192C" metalness={0.56} roughness={0.4} />
       </mesh>
       <mesh position={[-1.76, 1.08, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.45, 0.6, 0.08, 32]} />
@@ -264,7 +264,7 @@ export function WaterPumpModel({ onModelLoaded }) {
       {/* Motor electrical junction box */}
       <mesh position={[-0.62, 1.84, 0]} castShadow receiveShadow>
         <boxGeometry args={[0.52, 0.34, 0.48]} />
-        <meshStandardMaterial color="#1A2F4B" metalness={0.55} roughness={0.38} />
+        <meshStandardMaterial color="#0B192C" metalness={0.55} roughness={0.38} />
       </mesh>
       <mesh position={[-0.62, 2.03, 0]} castShadow>
         <boxGeometry args={[0.56, 0.06, 0.52]} />
@@ -278,11 +278,11 @@ export function WaterPumpModel({ onModelLoaded }) {
       {/* Drive shaft & brass coupling housing */}
       <mesh position={[0.38, 1.08, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.14, 0.14, 0.52, 24]} />
-        <meshStandardMaterial color="#D4DCE5" metalness={0.9} roughness={0.18} />
+        <meshStandardMaterial color="#E6EBF1" metalness={0.9} roughness={0.18} />
       </mesh>
       <mesh position={[0.44, 1.08, 0]} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
         <cylinderGeometry args={[0.34, 0.34, 0.42, 28]} />
-        <meshStandardMaterial color="#25374E" metalness={0.68} roughness={0.36} />
+        <meshStandardMaterial color="#0B192C" metalness={0.68} roughness={0.36} />
       </mesh>
       <mesh position={[0.44, 1.29, 0]} castShadow>
         <boxGeometry args={[0.26, 0.04, 0.2]} />
@@ -292,17 +292,17 @@ export function WaterPumpModel({ onModelLoaded }) {
       {/* Pump pedestal support */}
       <mesh position={[1.02, 0.5, 0]} castShadow receiveShadow>
         <boxGeometry args={[0.68, 0.44, 0.76]} />
-        <meshStandardMaterial color="#142338" metalness={0.58} roughness={0.5} />
+        <meshStandardMaterial color="#0B192C" metalness={0.58} roughness={0.5} />
       </mesh>
 
       {/* Cast spiral volute casing */}
       <mesh position={[1.05, 1.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
         <cylinderGeometry args={[0.74, 0.74, 0.56, 44]} />
-        <meshStandardMaterial color="#1F3654" metalness={0.64} roughness={0.38} />
+        <meshStandardMaterial color="#0B192C" metalness={0.64} roughness={0.38} />
       </mesh>
       <mesh position={[1.35, 1.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.66, 0.72, 0.1, 40]} />
-        <meshStandardMaterial color="#2C4669" metalness={0.7} roughness={0.32} />
+        <meshStandardMaterial color="#0B192C" metalness={0.7} roughness={0.32} />
       </mesh>
 
       {/* Inspection face bolts on volute */}
@@ -313,24 +313,24 @@ export function WaterPumpModel({ onModelLoaded }) {
           rotation={[0, 0, Math.PI / 2]}
         >
           <cylinderGeometry args={[0.036, 0.036, 0.06, 6]} />
-          <meshStandardMaterial color="#D6DEE7" metalness={0.88} roughness={0.2} />
+          <meshStandardMaterial color="#E6EBF1" metalness={0.88} roughness={0.2} />
         </mesh>
       ))}
 
       {/* Horizontal suction intake pipe & flange */}
       <mesh position={[1.66, 1.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
         <cylinderGeometry args={[0.24, 0.24, 0.62, 32]} />
-        <meshStandardMaterial color="#C8D2DE" metalness={0.86} roughness={0.22} />
+        <meshStandardMaterial color="#E6EBF1" metalness={0.86} roughness={0.22} />
       </mesh>
       <mesh position={[1.97, 1.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.38, 0.38, 0.08, 32]} />
-        <meshStandardMaterial color="#B59254" metalness={0.82} roughness={0.26} />
+        <meshStandardMaterial color="#C5A467" metalness={0.82} roughness={0.26} />
       </mesh>
 
       {/* Vertical discharge riser, check valve & flange */}
       <mesh position={[1.05, 1.98, 0]} castShadow receiveShadow>
         <cylinderGeometry args={[0.21, 0.23, 0.64, 32]} />
-        <meshStandardMaterial color="#CED7E2" metalness={0.86} roughness={0.22} />
+        <meshStandardMaterial color="#E6EBF1" metalness={0.86} roughness={0.22} />
       </mesh>
       {/* Forged brass check valve body */}
       <mesh position={[1.05, 2.38, 0]} castShadow receiveShadow>
@@ -340,16 +340,16 @@ export function WaterPumpModel({ onModelLoaded }) {
       {/* Valve lever arm */}
       <mesh position={[1.28, 2.4, 0.28]} rotation={[0.45, 0, -0.25]} castShadow>
         <boxGeometry args={[0.06, 0.06, 0.52]} />
-        <meshStandardMaterial color="#9E2A2B" metalness={0.25} roughness={0.45} />
+        <meshStandardMaterial color="#6F2E6A" metalness={0.25} roughness={0.45} />
       </mesh>
       {/* Top discharge collar & flange */}
       <mesh position={[1.05, 2.68, 0]} castShadow>
         <cylinderGeometry args={[0.2, 0.2, 0.36, 32]} />
-        <meshStandardMaterial color="#CED7E2" metalness={0.86} roughness={0.22} />
+        <meshStandardMaterial color="#E6EBF1" metalness={0.86} roughness={0.22} />
       </mesh>
       <mesh position={[1.05, 2.86, 0]} castShadow>
         <cylinderGeometry args={[0.34, 0.34, 0.07, 32]} />
-        <meshStandardMaterial color="#1F3654" metalness={0.68} roughness={0.34} />
+        <meshStandardMaterial color="#0B192C" metalness={0.68} roughness={0.34} />
       </mesh>
 
       {/* Analog pressure gauge mounted on riser */}
@@ -445,13 +445,13 @@ export function WaterFiltrationModel({ onModelLoaded }) {
       {/* Ground equipment tray / skid */}
       <mesh position={[-0.08, 0.06, 0]} castShadow receiveShadow>
         <boxGeometry args={[3.15, 0.12, 1.85]} />
-        <meshStandardMaterial color="#1C2A3B" metalness={0.55} roughness={0.5} />
+        <meshStandardMaterial color="#0B192C" metalness={0.55} roughness={0.5} />
       </mesh>
 
       {/* Main mineral/carbon pressure tank */}
       <mesh position={[0.7, 0.08, 0]} geometry={tankProfileGeo} castShadow receiveShadow>
         <meshPhysicalMaterial
-          color="#0D1F36"
+          color="#0B192C"
           metalness={0.18}
           roughness={0.26}
           clearcoat={0.75}
@@ -461,7 +461,7 @@ export function WaterFiltrationModel({ onModelLoaded }) {
       {/* Tank bottom protective boot */}
       <mesh position={[0.7, 0.3, 0]} castShadow receiveShadow>
         <cylinderGeometry args={[0.79, 0.81, 0.36, 44]} />
-        <meshStandardMaterial color="#111923" metalness={0.15} roughness={0.65} />
+        <meshStandardMaterial color="#0B192C" metalness={0.15} roughness={0.65} />
       </mesh>
       {/* Champagne-gold brand collar band */}
       <mesh position={[0.7, 2.15, 0]}>
@@ -472,18 +472,18 @@ export function WaterFiltrationModel({ onModelLoaded }) {
       {/* Top metered digital control head valve */}
       <mesh position={[0.7, 3.28, 0]} castShadow receiveShadow>
         <cylinderGeometry args={[0.25, 0.22, 0.42, 28]} />
-        <meshStandardMaterial color="#1B2838" metalness={0.35} roughness={0.4} />
+        <meshStandardMaterial color="#0B192C" metalness={0.35} roughness={0.4} />
       </mesh>
       <mesh position={[0.7, 3.44, 0.14]} rotation={[-0.22, 0, 0]} castShadow>
         <boxGeometry args={[0.58, 0.36, 0.36]} />
-        <meshStandardMaterial color="#142130" metalness={0.3} roughness={0.42} />
+        <meshStandardMaterial color="#0B192C" metalness={0.3} roughness={0.42} />
       </mesh>
       {/* Control display screen */}
       <mesh position={[0.7, 3.46, 0.325]} rotation={[-0.22, 0, 0]}>
         <boxGeometry args={[0.38, 0.18, 0.015]} />
         <meshStandardMaterial
-          color="#8FC6E8"
-          emissive="#2E6B9E"
+          color="#E6EBF1"
+          emissive="#0B192C"
           emissiveIntensity={0.45}
           roughness={0.2}
         />
@@ -501,11 +501,11 @@ export function WaterFiltrationModel({ onModelLoaded }) {
       {/* Dual Stage Filter Mounting Frame */}
       <mesh position={[-0.88, 1.32, -0.26]} castShadow receiveShadow>
         <boxGeometry args={[1.48, 2.42, 0.1]} />
-        <meshStandardMaterial color="#273A54" metalness={0.65} roughness={0.42} />
+        <meshStandardMaterial color="#0B192C" metalness={0.65} roughness={0.42} />
       </mesh>
       <mesh position={[-0.88, 2.38, 0.02]} castShadow>
         <boxGeometry args={[1.48, 0.12, 0.62]} />
-        <meshStandardMaterial color="#273A54" metalness={0.65} roughness={0.42} />
+        <meshStandardMaterial color="#0B192C" metalness={0.65} roughness={0.42} />
       </mesh>
 
       {/* Stage 1: Clear/Aqua Sediment Housing showing pleated core */}
@@ -513,13 +513,13 @@ export function WaterFiltrationModel({ onModelLoaded }) {
         {/* Internal pleated sediment cartridge */}
         <mesh position={[0, -0.06, 0]}>
           <cylinderGeometry args={[0.21, 0.21, 1.24, 24]} />
-          <meshStandardMaterial color="#F2EFE8" roughness={0.75} metalness={0.05} />
+          <meshStandardMaterial color="#F8F7F4" roughness={0.75} metalness={0.05} />
         </mesh>
         {/* Translucent blue-tinted outer bowl */}
         <mesh position={[0, -0.06, 0]} castShadow>
           <cylinderGeometry args={[0.29, 0.26, 1.42, 36]} />
           <meshPhysicalMaterial
-            color="#A8D4EE"
+            color="#E6EBF1"
             transmission={0.68}
             transparent
             opacity={0.92}
@@ -535,7 +535,7 @@ export function WaterFiltrationModel({ onModelLoaded }) {
         </mesh>
         <mesh position={[0, 0.85, 0.16]}>
           <cylinderGeometry args={[0.04, 0.04, 0.06, 16]} />
-          <meshStandardMaterial color="#9E2A2B" roughness={0.4} />
+          <meshStandardMaterial color="#6F2E6A" roughness={0.4} />
         </mesh>
       </group>
 
@@ -544,7 +544,7 @@ export function WaterFiltrationModel({ onModelLoaded }) {
         <mesh position={[0, -0.06, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[0.29, 0.26, 1.42, 36]} />
           <meshPhysicalMaterial
-            color="#152B47"
+            color="#0B192C"
             metalness={0.2}
             roughness={0.32}
             clearcoat={0.5}
@@ -556,16 +556,16 @@ export function WaterFiltrationModel({ onModelLoaded }) {
         </mesh>
         <mesh position={[0, 0.85, 0.16]}>
           <cylinderGeometry args={[0.04, 0.04, 0.06, 16]} />
-          <meshStandardMaterial color="#9E2A2B" roughness={0.4} />
+          <meshStandardMaterial color="#6F2E6A" roughness={0.4} />
         </mesh>
       </group>
 
       {/* Interconnecting Stainless & Brass Manifold Piping */}
       <mesh geometry={pipeCurveA} castShadow>
-        <meshStandardMaterial color="#C8D2DE" metalness={0.86} roughness={0.22} />
+        <meshStandardMaterial color="#E6EBF1" metalness={0.86} roughness={0.22} />
       </mesh>
       <mesh geometry={pipeCurveB} castShadow>
-        <meshStandardMaterial color="#C8D2DE" metalness={0.86} roughness={0.22} />
+        <meshStandardMaterial color="#E6EBF1" metalness={0.86} roughness={0.22} />
       </mesh>
       <mesh geometry={outletCurve} castShadow>
         <meshStandardMaterial color="#C5A467" metalness={0.84} roughness={0.24} />

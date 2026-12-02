@@ -294,7 +294,7 @@ export default function RigViewer3D({
       <directionalLight
         position={[9, 14, 10]}
         intensity={1.55}
-        color="#FFF9EE"
+        color="#F8F7F4"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
