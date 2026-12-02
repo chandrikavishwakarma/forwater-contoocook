@@ -5,11 +5,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 const KNOW_MORE_ITEMS = [
   { label: 'Our Story', to: '/history' },
   { label: 'Resources', to: '/resources' },
-  {
-    label: 'Open Positions',
-    href: 'https://www.forwater.com/copy-of-resources',
-    external: true,
-  },
+  { label: 'Open Positions', to: '/open-position' },
 ];
 
 export default function Navbar({ open, onClose }) {
@@ -18,7 +14,8 @@ export default function Navbar({ open, onClose }) {
   const triggerRef = useRef(null);
   const { pathname } = useLocation();
 
-  const isKnowMoreRouteActive = pathname === '/history' || pathname === '/resources';
+  const isKnowMoreRouteActive =
+    pathname === '/history' || pathname === '/resources' || pathname === '/open-position';
 
   useEffect(() => {
     setKnowMoreOpen(false);
