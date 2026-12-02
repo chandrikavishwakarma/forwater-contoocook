@@ -8,7 +8,7 @@ export const photos = {
   owner: '/contoocook-owner.png',
   rick: '/contoocook-vice.png',
   truck: 'https://static.wixstatic.com/media/4477a2_7a98e001fa864e0db7501ec975f6cc55~mv2.jpg/v1/fill/w_900,h_1100,al_c,q_85/4477a2_7a98e001fa864e0db7501ec975f6cc55~mv2.jpg',
-  serviceArea: 'https://static.wixstatic.com/media/4477a2_040293b084e34c7694beb76b0532cf95~mv2.png/v1/fill/w_900,h_700,al_c,q_85/4477a2_040293b084e34c7694beb76b0532cf95~mv2.png'
+  serviceArea: '/usa-nh.png'
 };
 export const services = [
   { n:'01', slug:'water-well-drilling', title:'Water Well Drilling', text:'Artesian well drilling for homes and properties throughout southern and central New Hampshire. The company holds New Hampshire Water Well License #1 and takes care to respect your property throughout construction.', tag:'Since 1936' },

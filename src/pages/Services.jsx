@@ -4,6 +4,7 @@ import { ArrowUpRight, Phone } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from '../components/Button';
 import CtaStrip from '../components/CtaStrip';
+import ServiceAreaMap from '../components/ServiceAreaMap';
 
 const SERVICE_NAV = [
   {
@@ -161,10 +162,9 @@ export default function Services() {
           <aside className="services-area-card">
             <span className="eyebrow">Service Coverage</span>
             <div className="services-area-map-wrap">
-              <img
-                src="/images/nh-service-area.png"
+              <ServiceAreaMap
+                variant="services"
                 alt="Contoocook Artesian Well Company service area covering southern and central New Hampshire"
-                loading="lazy"
               />
             </div>
             <p>

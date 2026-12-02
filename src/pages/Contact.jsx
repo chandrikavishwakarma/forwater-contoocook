@@ -4,6 +4,7 @@ import { company } from '../data/site';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Button from '../components/Button';
 import CtaStrip from '../components/CtaStrip';
+import ServiceAreaMap from '../components/ServiceAreaMap';
 
 const SUBJECT_OPTIONS = [
   'Water Well Drilling',
@@ -469,10 +470,9 @@ export default function Contact() {
 
           <figure className="contact-map-frame">
             <div className="contact-media-wrap">
-              <img
-                src="/images/nh-service-area.png"
+              <ServiceAreaMap
+                variant="contact"
                 alt="Contoocook Artesian Well Company service coverage map for southern and central New Hampshire"
-                loading="lazy"
               />
             </div>
             <figcaption className="contact-media-caption">

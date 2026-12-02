@@ -10,7 +10,7 @@ export default function Hero() {
         <h1>
           Water is essential.
           <br />
-          <em>Trust is everything.</em>
+          <em className="hero-highlight">Trust is everything.</em>
         </h1>
         <p>
           Dependable well drilling, pump service and water treatment — serving southern and

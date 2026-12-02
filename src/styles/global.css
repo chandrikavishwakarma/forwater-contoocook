@@ -329,9 +329,9 @@ select:focus {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(28px, 3.8vw, 52px);
-  padding: 85px 6.5% 120px;
+  padding: 92px 6.5% 86px;
   background: var(--color-mist-blue-grey);
   border-bottom: 1px solid var(--color-champagne-gold);
   overflow-x: clip;
@@ -342,7 +342,7 @@ select:focus {
   position: relative;
   margin-left: 0;
   max-width: 680px;
-  padding: 0;
+  padding: 10px 0 0;
 }
 
 .hero-frame {
@@ -477,6 +477,11 @@ select:focus {
 
 .hero h1 em {
   color: var(--color-midnight-ink);
+}
+
+.hero-content h1 .hero-highlight {
+  color: #6F2E6A;
+  font-style: italic;
 }
 
 .hero-content>p {
@@ -2127,17 +2132,166 @@ select:focus {
 }
 
 .services-area-map-wrap {
-  margin: 16px 0;
+  margin: 14px 0;
   background: var(--color-warm-alabaster);
   border: 1px solid rgba(197, 164, 103, 0.5);
-  padding: 10px;
+  padding: 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.contact-map-frame .contact-media-wrap {
+  background: var(--color-warm-alabaster);
+}
+
+/* Styled New Hampshire Service Area Map */
+.nh-map-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-warm-alabaster);
+  padding: 16px 14px 14px;
+}
+
+.nh-map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 38 / 75;
+  margin: 0 auto;
+}
+
+.nh-map-stage-services .nh-map-canvas {
+  max-width: min(100%, 172px);
+}
+
+.nh-map-stage-contact .nh-map-canvas {
+  max-width: min(100%, 198px);
+}
+
+.nh-map-stage .nh-map-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 38 / 75;
+  object-fit: contain;
+}
+
+.nh-map-marker {
+  position: absolute;
+  left: 33.5%;
+  top: 74.2%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.nh-map-marker-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-rich-plum);
+  border: 2px solid var(--color-warm-alabaster);
+  box-shadow: 0 0 0 1px rgba(111, 46, 106, 0.4);
+}
+
+.nh-map-marker-label {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-rich-plum);
+  background: rgba(248, 247, 244, 0.94);
+  border: 1px solid rgba(197, 164, 103, 0.6);
+  border-radius: 2px;
+  padding: 2px 6px;
+  line-height: 1.25;
+}
+
+.nh-map-legend {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(197, 164, 103, 0.32);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.nh-map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-midnight-ink);
+}
+
+.nh-map-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nh-map-swatch-coverage {
+  width: 11px;
+  height: 11px;
+  background: var(--color-mist-blue-grey);
+  border: 1px solid var(--color-champagne-gold);
   border-radius: 2px;
 }
 
-.services-area-map-wrap img {
-  display: block;
-  width: 100%;
-  height: auto;
+.nh-map-swatch-marker {
+  width: 8px;
+  height: 8px;
+  background: var(--color-rich-plum);
+  border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+  .nh-map-stage-services .nh-map-canvas,
+  .nh-map-stage-contact .nh-map-canvas {
+    max-width: min(100%, 185px);
+  }
+}
+
+@media (max-width: 680px) {
+  .nh-map-stage {
+    padding: 14px 12px 12px;
+  }
+
+  .nh-map-stage-services .nh-map-canvas,
+  .nh-map-stage-contact .nh-map-canvas {
+    max-width: min(100%, 160px);
+  }
+
+  .nh-map-marker-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .nh-map-marker-label {
+    left: 13px;
+    font-size: 8.5px;
+    padding: 2px 5px;
+  }
+
+  .nh-map-legend {
+    gap: 8px 14px;
+  }
+
+  .nh-map-legend-item {
+    font-size: 9.5px;
+  }
 }
 
 .services-area-card p {
@@ -3363,7 +3517,7 @@ select:focus {
   background: var(--color-warm-alabaster);
   border: 1px solid var(--color-champagne-gold);
   border-radius: 3px;
-  padding: 12px;
+  padding: 8px;
   box-shadow: 0 16px 36px -26px rgba(11, 25, 44, 0.25);
 }
 
@@ -4295,7 +4449,11 @@ select:focus {
   .hero {
     grid-template-columns: 1fr;
     gap: 36px;
-    padding: 66px 6.5% 94px;
+    padding: 72px 6.5% 80px;
+  }
+
+  .hero-content {
+    padding-top: 0;
   }
 
   .hero h1 {
@@ -4525,7 +4683,7 @@ select:focus {
     max-height: none;
     grid-template-columns: 1fr;
     gap: 28px;
-    padding: 55px 5% 75px;
+    padding: 58px 5% 68px;
   }
 
   .hero-content {
